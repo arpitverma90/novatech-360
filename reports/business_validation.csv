@@ -1,0 +1,31 @@
+business rule,violations,status
+Order line matches approved supplier catalogue,0,PASS
+Received line belongs to header purchase order,0,PASS
+Accepted plus rejected equals received,0,PASS
+Cumulative receipts respect order quantities,0,PASS
+Purchase receipt lot matches product and supplier,0,PASS
+AP invoices equal invoice line totals,0,PASS
+Order headers equal preaggregated line value,0,PASS
+Split deliveries sum to ordered quantity,0,PASS
+"Invoice lines match shipped product, order and quantity",0,PASS
+Invoice headers equal preaggregated billed lines,0,PASS
+AR subledger mirrors sales invoices,0,PASS
+AR receipt mirrors customer payment,0,PASS
+Receipt allocations mirror operational applications,0,PASS
+AR payment totals equal allocations,0,PASS
+AR invoice balances reconcile,0,PASS
+"AR allocations stay within counterparty, entity and currency",0,PASS
+AP payment totals equal allocations,0,PASS
+AP invoice balances reconcile,0,PASS
+"AP allocations stay within counterparty, entity and currency",0,PASS
+Double-entry balance per voucher,0,PASS
+GL period matches entity and posting date,0,PASS
+Balance snapshot matches full movement ledger,0,PASS
+All movement bins and lots match item and warehouse,0,PASS
+Component issues match inventory transactions,0,PASS
+Production outputs match inventory receipts,0,PASS
+Released quantity equals good plus rejected output,0,PASS
+Effective revision and product match production order,0,PASS
+Inspection characteristics belong to lot plan,0,PASS
+Nonconformances link to a failed result in the same lot,0,PASS
+Attendance fits effective employee assignment,0,PASS

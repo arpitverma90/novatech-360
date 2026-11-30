@@ -1,0 +1,249 @@
+table,field,category,rows
+master_data.countries,region,Australasia,2
+master_data.countries,region,Central Europe,1
+master_data.countries,region,Eastern Asia,3
+master_data.countries,region,Latin America,4
+master_data.countries,region,Northern Africa,2
+master_data.countries,region,Northern America,2
+master_data.countries,region,Northern Europe,2
+master_data.countries,region,Southeast Asia,5
+master_data.countries,region,Southern Africa,1
+master_data.countries,region,Southern Asia,1
+master_data.countries,region,Southern Europe,2
+master_data.countries,region,Western Asia,1
+master_data.countries,region,Western Europe,4
+master_data.countries,continent,Africa,3
+master_data.countries,continent,Asia,10
+master_data.countries,continent,Europe,9
+master_data.countries,continent,North America,3
+master_data.countries,continent,Oceania,2
+master_data.countries,continent,South America,3
+master_data.currencies,currency_code,AED,1
+master_data.currencies,currency_code,ARS,1
+master_data.currencies,currency_code,AUD,1
+master_data.currencies,currency_code,BRL,1
+master_data.currencies,currency_code,CAD,1
+master_data.currencies,currency_code,CHF,1
+master_data.currencies,currency_code,CLP,1
+master_data.currencies,currency_code,CNY,1
+master_data.currencies,currency_code,DKK,1
+master_data.currencies,currency_code,EGP,1
+master_data.currencies,currency_code,EUR,1
+master_data.currencies,currency_code,GBP,1
+master_data.currencies,currency_code,HKD,1
+master_data.currencies,currency_code,IDR,1
+master_data.currencies,currency_code,INR,1
+master_data.currencies,currency_code,JPY,1
+master_data.currencies,currency_code,KRW,1
+master_data.currencies,currency_code,MAD,1
+master_data.currencies,currency_code,MXN,1
+master_data.currencies,currency_code,MYR,1
+master_data.currencies,currency_code,NOK,1
+master_data.currencies,currency_code,NZD,1
+master_data.currencies,currency_code,PLN,1
+master_data.currencies,currency_code,SAR,1
+master_data.currencies,currency_code,SEK,1
+master_data.currencies,currency_code,SGD,1
+master_data.currencies,currency_code,THB,1
+master_data.currencies,currency_code,USD,1
+master_data.currencies,currency_code,VND,1
+master_data.currencies,currency_code,ZAR,1
+master_data.locations,location_type,Industrial Park,300
+master_data.exchange_rates,rate_type,Spot,60000
+organization.legal_entities,entity_status,Active,12
+organization.plants,plant_type,Assembly,14
+organization.plants,plant_type,Finishing,13
+organization.plants,plant_type,Machining,13
+organization.plants,plant_status,Operating,40
+organization.departments,department_type,Assembly,12
+organization.departments,department_type,Engineering,12
+organization.departments,department_type,Facilities,12
+organization.departments,department_type,Finance,12
+organization.departments,department_type,Human Resources,12
+organization.departments,department_type,Inspection,12
+organization.departments,department_type,Logistics,12
+organization.departments,department_type,Machining,12
+organization.departments,department_type,Maintenance,12
+organization.departments,department_type,Operations,12
+organization.departments,department_type,Planning,12
+organization.departments,department_type,Procurement,12
+organization.departments,department_type,Quality,12
+organization.departments,department_type,Sales,12
+organization.departments,department_type,Supply Chain,12
+organization.employees,employment_type,Permanent,6000
+organization.employees,employment_status,Active,6000
+organization.employee_shift_assignments,assignment_status,Closed,12000
+organization.employee_shift_assignments,assignment_status,Current,6000
+organization.employee_attendance,attendance_status,Absent,61855
+organization.employee_attendance,attendance_status,Present,5938145
+product.products,product_type,Finished good,1500
+product.products,product_type,Purchased component,1000
+product.products,make_or_buy,Buy,1000
+product.products,make_or_buy,Make,1500
+product.products,lifecycle_status,Active,2500
+product.product_revisions,revision_status,Released,2500
+product.product_revisions,revision_status,Superseded,2500
+product.product_attributes,data_type,Numeric,60
+product.bills_of_materials,bom_type,Manufacturing,3000
+product.bills_of_materials,bom_status,Released,1500
+product.bills_of_materials,bom_status,Superseded,1500
+product.bom_components,issue_method,Backflush,45000
+product.product_plant_settings,planning_method,MRP,10000
+product.product_plant_settings,make_or_buy,Buy,4000
+product.product_plant_settings,make_or_buy,Make,6000
+supplier.suppliers,supplier_type,Component manufacturer,1200
+supplier.suppliers,supplier_status,Approved,1200
+supplier.supplier_sites,site_type,Distribution,1200
+supplier.supplier_sites,site_type,Production,1200
+supplier.supplier_certifications,certification_type,ISO 14001,1200
+supplier.supplier_certifications,certification_type,ISO 9001,1200
+supplier.supplier_certifications,certification_status,Valid,2400
+supplier.supplier_products,supplier_product_status,Approved,12000
+supplier.supplier_performance_reviews,review_status,Final,6000
+supplier.supplier_risk_assessments,risk_level,High,1140
+supplier.supplier_risk_assessments,risk_level,Low,1560
+supplier.supplier_risk_assessments,risk_level,Medium,2100
+supplier.supplier_risk_assessments,assessment_status,Reviewed,4800
+procurement.purchase_requisitions,requisition_status,Approved,18000
+procurement.purchase_requisitions,priority,High,6000
+procurement.purchase_requisitions,priority,Normal,12000
+procurement.purchase_requisition_lines,line_status,Approved,45000
+procurement.purchase_orders,po_status,Open,3000
+procurement.purchase_orders,po_status,Received,27000
+procurement.purchase_order_lines,line_status,Open,9000
+procurement.purchase_order_lines,line_status,Received,81000
+procurement.goods_receipts,receipt_status,Posted,27000
+procurement.goods_receipt_lines,inspection_status,Accepted,80527
+procurement.goods_receipt_lines,inspection_status,Partial accept,4473
+procurement.supplier_invoices,invoice_status,Posted,28000
+procurement.purchase_returns,return_status,Approved,3500
+inventory.warehouses,warehouse_type,Dispatch,40
+inventory.warehouses,warehouse_type,Quarantine,40
+inventory.warehouses,warehouse_type,Stores,40
+inventory.warehouses,warehouse_status,Active,120
+inventory.storage_locations,storage_location_type,Bin,2400
+inventory.inventory_lots,quality_status,Released,25000
+inventory.inventory_transactions,transaction_type,Component issue,240000
+inventory.inventory_transactions,transaction_type,Count adjustment,30000
+inventory.inventory_transactions,transaction_type,Customer return,18000
+inventory.inventory_transactions,transaction_type,Customer shipment,195000
+inventory.inventory_transactions,transaction_type,Local replenishment,265000
+inventory.inventory_transactions,transaction_type,Opening balance,180000
+inventory.inventory_transactions,transaction_type,Production receipt,90000
+inventory.inventory_transactions,transaction_type,Purchase receipt,85000
+inventory.inventory_transactions,transaction_type,Supplier return,7000
+inventory.inventory_transactions,transaction_type,Transfer issue,45000
+inventory.inventory_transactions,transaction_type,Transfer receipt,45000
+inventory.inventory_transactions,quantity_direction,-1,502000
+inventory.inventory_transactions,quantity_direction,1,698000
+inventory.inventory_transactions,source_document_type,Goods receipt,85000
+inventory.inventory_transactions,source_document_type,Local replenishment,265000
+inventory.inventory_transactions,source_document_type,Opening balance,180000
+inventory.inventory_transactions,source_document_type,Production order,330000
+inventory.inventory_transactions,source_document_type,Purchase return,7000
+inventory.inventory_transactions,source_document_type,Sales return,18000
+inventory.inventory_transactions,source_document_type,Shipment,195000
+inventory.inventory_transactions,source_document_type,Stock adjustment,30000
+inventory.inventory_transactions,source_document_type,Stock transfer,90000
+inventory.stock_transfers,transfer_status,Received,18000
+inventory.stock_adjustments,adjustment_status,Posted,30000
+inventory.inventory_reservations,source_document_type,Sales order line,100000
+inventory.inventory_reservations,reservation_status,Fulfilled,100000
+inventory.cycle_count_headers,count_status,Closed,12000
+inventory.cycle_count_headers,count_type,Cycle count,12000
+inventory.cycle_count_lines,count_status,Counted,240000
+manufacturing.work_centres,work_centre_type,Assembly,45
+manufacturing.work_centres,work_centre_type,Finishing,45
+manufacturing.work_centres,work_centre_type,Inspection,45
+manufacturing.work_centres,work_centre_type,Machining,45
+manufacturing.machines,machine_status,Operational,900
+manufacturing.production_routings,routing_status,Released,3000
+manufacturing.production_routings,routing_status,Superseded,1500
+manufacturing.production_orders,order_status,Completed,36000
+manufacturing.production_orders,priority,1,12000
+manufacturing.production_orders,priority,2,24000
+manufacturing.production_order_operations,operation_status,Completed,144000
+manufacturing.material_consumption,consumption_type,Component issue,240000
+manufacturing.production_outputs,output_type,Finished good,90000
+manufacturing.quality_inspections,inspection_stage,Final,75000
+manufacturing.quality_inspections,inspection_result,Fail,15000
+manufacturing.quality_inspections,inspection_result,Pass,60000
+manufacturing.scrap_rework,disposition_type,Rework,9000
+manufacturing.scrap_rework,disposition_type,Scrap,9000
+quality.inspection_plans,inspection_stage,Final,1200
+quality.inspection_plans,sampling_method,Risk-based sample,1200
+quality.inspection_plans,plan_status,Active,1200
+quality.inspection_characteristics,measurement_type,Variable,12000
+quality.inspection_lots,source_type,Production output,65000
+quality.inspection_lots,inspection_lot_status,Closed,65000
+quality.inspection_results,attribute_result,,390000
+quality.quality_nonconformances,severity,Major,9333
+quality.quality_nonconformances,severity,Minor,18667
+quality.quality_nonconformances,nonconformance_status,Dispositioned,28000
+quality.quality_dispositions,disposition_type,Rework,10000
+quality.quality_dispositions,disposition_type,Scrap,10000
+quality.quality_dispositions,disposition_type,Use as is,10000
+quality.corrective_actions,action_type,Corrective,18000
+quality.corrective_actions,effectiveness_result,Effective,18000
+quality.corrective_actions,action_status,Closed,18000
+quality.customer_complaints,severity,Major,7333
+quality.customer_complaints,severity,Minor,14667
+quality.customer_complaints,complaint_status,Resolved,22000
+quality.complaint_resolutions,resolution_type,Field service,22000
+quality.complaint_resolutions,resolution_type,Follow-up,2000
+quality.quality_audits,audit_type,Process,2400
+quality.quality_audits,audit_type,Supplier,2400
+quality.quality_audits,audit_status,Closed,4800
+quality.quality_audit_findings,severity,Major,1200
+quality.quality_audit_findings,severity,Minor,12800
+quality.quality_audit_findings,finding_status,Closed,14000
+sales.customers,customer_type,Distributor,6000
+sales.customers,customer_type,OEM,6000
+sales.customers,customer_type,Service partner,6000
+sales.customers,customer_status,Active,18000
+sales.customer_sites,site_type,Head office,18000
+sales.customer_sites,site_type,Ship-to,18000
+sales.dealers,dealer_status,Active,3200
+sales.sales_quotations,quotation_status,Converted,24000
+sales.sales_orders,order_status,Shipped,48000
+sales.sales_order_lines,line_status,Shipped,180000
+sales.shipments,shipment_status,Delivered,52000
+sales.sales_invoices,invoice_status,Posted,50000
+sales.customer_payments,payment_method,Bank transfer,72000
+sales.customer_payments,payment_status,Posted,72000
+sales.sales_returns,return_status,Received,9000
+sales.dealer_commissions,commission_status,Accrued,15000
+finance.chart_of_accounts,account_type,Asset,600
+finance.chart_of_accounts,account_type,Contra asset,100
+finance.chart_of_accounts,account_type,Expense,200
+finance.chart_of_accounts,account_type,Liability,200
+finance.chart_of_accounts,account_type,Revenue,100
+finance.fiscal_periods,period_status,Closed,60
+finance.journal_entries,source_document_type,AP bill,28000
+finance.journal_entries,source_document_type,AP payment,15600
+finance.journal_entries,source_document_type,AR invoice,50000
+finance.journal_entries,source_document_type,AR receipt,72000
+finance.journal_entries,source_document_type,Posting batch,14400
+finance.journal_entries,journal_status,Posted,180000
+finance.budgets,budget_status,Approved,60
+finance.budgets,budget_status,Superseded,3540
+finance.customer_invoices,ar_status,Partial,6250
+finance.customer_invoices,ar_status,Settled,43750
+finance.customer_receipts,receipt_status,Posted,72000
+finance.supplier_bills,ap_status,Partial,3500
+finance.supplier_bills,ap_status,Settled,24500
+finance.supplier_payments,payment_status,Posted,36000
+finance.expenses,expense_status,Paid,42000
+finance.fixed_assets,depreciation_method,Straight-line,8500
+finance.fixed_assets,asset_status,In service,8500
+finance.tax_transactions,source_document_type,Sales invoice,50000
+finance.tax_transactions,source_document_type,Supplier invoice,15000
+finance.tax_transactions,tax_type,Input,15000
+finance.tax_transactions,tax_type,Output,50000
+finance.bank_accounts,account_type,Operating,220
+finance.bank_transactions,transaction_type,Credit,72000
+finance.bank_transactions,transaction_type,Debit,78000
+finance.bank_transactions,matched_status,Matched,18000
+finance.bank_transactions,matched_status,Unmatched,132000
+finance.bank_reconciliations,reconciliation_status,Matched,18000
+finance.bank_reconciliations,match_method,Reference and amount,18000

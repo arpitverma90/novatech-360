@@ -1,0 +1,18 @@
+# Environment & secrets
+.env
+*.local
+
+# Python caches & logs
+__pycache__/
+*.py[cod]
+.pytest_cache/
+logs/
+
+# Raw 12.6M-row dataset payloads (exceeds GitHub 100 MB file limit)
+csv/
+sql/*.*.sql
+reports/journal_source_map.csv
+
+# OS / IDE artifacts
+.DS_Store
+Thumbs.db

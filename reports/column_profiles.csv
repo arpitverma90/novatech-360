@@ -1,0 +1,1337 @@
+table,column,PostgreSQL type,required,null rows,observed minimum,observed maximum,invalid non-null values,inferred parent
+master_data.countries,country_id,BIGINT,True,0,1,30,0,
+master_data.countries,country_code,CHAR(2),True,0,AE,ZA,0,
+master_data.countries,country_name,VARCHAR(100),True,0,Argentina,Vietnam,0,
+master_data.countries,region,VARCHAR(50),False,0,Australasia,Western Europe,0,
+master_data.countries,continent,VARCHAR(50),False,0,Africa,South America,0,
+master_data.countries,is_active,BOOLEAN,True,0,true,true,0,
+master_data.countries,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+master_data.countries,updated_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+master_data.currencies,currency_id,BIGINT,True,0,1,30,0,
+master_data.currencies,currency_code,CHAR(3),True,0,AED,ZAR,0,
+master_data.currencies,currency_name,VARCHAR(100),True,0,Argentine peso,Vietnamese dong,0,
+master_data.currencies,currency_symbol,VARCHAR(10),False,0,$,₹,0,
+master_data.currencies,decimal_places,SMALLINT,True,0,0,2,0,
+master_data.currencies,is_active,BOOLEAN,True,0,true,true,0,
+master_data.currencies,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+master_data.currencies,updated_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+master_data.units_of_measure,uom_id,BIGINT,True,0,1,60,0,
+master_data.units_of_measure,uom_code,VARCHAR(20),True,0,A,YD2,0,
+master_data.units_of_measure,uom_name,VARCHAR(100),True,0,Acre,Yard,0,
+master_data.units_of_measure,uom_category,VARCHAR(40),True,0,Area,Volume,0,
+master_data.units_of_measure,base_uom_id,BIGINT,False,6,1,51,0,master_data.units_of_measure
+master_data.units_of_measure,conversion_to_base,"NUMERIC(20,8)",True,0,1e-06,1000000,0,
+master_data.units_of_measure,is_base_unit,BOOLEAN,True,0,false,true,0,
+master_data.units_of_measure,is_active,BOOLEAN,True,0,true,true,0,
+master_data.units_of_measure,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+master_data.units_of_measure,updated_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+master_data.calendar,date_id,INTEGER,True,0,1,1826,0,
+master_data.calendar,full_date,DATE,True,0,2022-01-01,2026-12-31,0,
+master_data.calendar,day_number,SMALLINT,True,0,1,31,0,
+master_data.calendar,day_name,VARCHAR(10),True,0,Friday,Wednesday,0,
+master_data.calendar,day_of_week,SMALLINT,True,0,1,7,0,
+master_data.calendar,week_of_year,SMALLINT,True,0,1,53,0,
+master_data.calendar,month_number,SMALLINT,True,0,1,12,0,
+master_data.calendar,month_name,VARCHAR(12),True,0,April,September,0,
+master_data.calendar,quarter_number,SMALLINT,True,0,1,4,0,
+master_data.calendar,calendar_year,SMALLINT,True,0,2022,2026,0,
+master_data.calendar,financial_year,VARCHAR(12),True,0,2022,2026,0,
+master_data.calendar,financial_quarter,VARCHAR(8),True,0,Q1,Q4,0,
+master_data.calendar,is_weekend,BOOLEAN,True,0,false,true,0,
+master_data.calendar,is_month_start,BOOLEAN,True,0,false,true,0,
+master_data.calendar,is_month_end,BOOLEAN,True,0,false,true,0,
+master_data.calendar,is_quarter_end,BOOLEAN,True,0,false,true,0,
+master_data.calendar,is_year_end,BOOLEAN,True,0,false,true,0,
+master_data.locations,location_id,BIGINT,True,0,1,300,0,
+master_data.locations,location_code,VARCHAR(30),True,0,LOC-001,LOC-300,0,
+master_data.locations,location_name,VARCHAR(150),True,0,Alexandria Industrial Park 1,Wroclaw Industrial Park 9,0,
+master_data.locations,location_type,VARCHAR(40),True,0,Industrial Park,Industrial Park,0,
+master_data.locations,country_id,BIGINT,True,0,1,30,0,master_data.countries
+master_data.locations,state_region,VARCHAR(100),False,300,,,0,
+master_data.locations,city,VARCHAR(100),False,0,Alexandria,Wroclaw,0,
+master_data.locations,postal_code,VARCHAR(20),False,300,,,0,
+master_data.locations,timezone_name,VARCHAR(64),False,0,Africa/Cairo,Pacific/Auckland,0,
+master_data.locations,latitude,"NUMERIC(9,6)",False,300,,,0,
+master_data.locations,longitude,"NUMERIC(9,6)",False,300,,,0,
+master_data.locations,is_active,BOOLEAN,True,0,true,true,0,
+master_data.locations,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+master_data.locations,updated_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+master_data.exchange_rates,rate_id,BIGINT,True,0,1,60000,0,
+master_data.exchange_rates,from_currency_id,BIGINT,True,0,1,30,0,master_data.currencies
+master_data.exchange_rates,to_currency_id,BIGINT,True,0,1,30,0,master_data.currencies
+master_data.exchange_rates,rate_date,DATE,True,0,2022-01-01,2026-12-31,0,
+master_data.exchange_rates,rate_type,VARCHAR(20),True,0,Spot,Spot,0,
+master_data.exchange_rates,exchange_rate,"NUMERIC(20,10)",True,0,3.98208e-05,25112.4954991874,0,
+master_data.exchange_rates,rate_source,VARCHAR(80),True,0,Novatech Treasury Model,Novatech Treasury Model,0,
+master_data.exchange_rates,created_at,TIMESTAMP,True,0,2022-01-01 08:00:00,2026-12-31 08:00:00,0,
+organization.legal_entities,legal_entity_id,BIGINT,True,0,1,12,0,
+organization.legal_entities,entity_code,VARCHAR(20),True,0,LEEN-000001,LEEN-000012,0,
+organization.legal_entities,entity_name,VARCHAR(150),True,0,Novatech Bangkok Industries,Novatech Stuttgart Industries,0,
+organization.legal_entities,country_id,BIGINT,True,0,1,12,0,master_data.countries
+organization.legal_entities,functional_currency_id,BIGINT,True,0,15,15,0,master_data.currencies
+organization.legal_entities,registration_number,VARCHAR(60),False,12,,,0,
+organization.legal_entities,tax_registration_number,VARCHAR(60),False,12,,,0,
+organization.legal_entities,incorporation_date,DATE,False,0,2015-01-01,2015-01-01,0,
+organization.legal_entities,entity_status,VARCHAR(20),True,0,Active,Active,0,
+organization.legal_entities,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+organization.legal_entities,updated_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+organization.plants,plant_id,BIGINT,True,0,1,40,0,
+organization.plants,plant_code,VARCHAR(30),True,0,PL-000001,PL-000040,0,
+organization.plants,plant_name,VARCHAR(150),True,0,Novatech Bangkok Plant 20,Novatech Stuttgart Plant 35,0,
+organization.plants,legal_entity_id,BIGINT,True,0,1,12,0,organization.legal_entities
+organization.plants,location_id,BIGINT,True,0,1,94,0,master_data.locations
+organization.plants,plant_type,VARCHAR(30),True,0,Assembly,Machining,0,
+organization.plants,production_capacity_units,"NUMERIC(18,2)",False,0,110000,500000,0,
+organization.plants,capacity_uom_id,BIGINT,False,0,1,1,0,master_data.units_of_measure
+organization.plants,opening_date,DATE,False,0,2021-01-01,2021-01-01,0,
+organization.plants,plant_status,VARCHAR(20),True,0,Operating,Operating,0,
+organization.plants,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+organization.plants,updated_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+organization.departments,department_id,BIGINT,True,0,1,180,0,
+organization.departments,department_code,VARCHAR(30),True,0,DE-000001,DE-000180,0,
+organization.departments,department_name,VARCHAR(120),True,0,Assembly,Supply Chain,0,
+organization.departments,legal_entity_id,BIGINT,True,0,1,12,0,organization.legal_entities
+organization.departments,parent_department_id,BIGINT,False,12,1,12,0,organization.departments
+organization.departments,department_type,VARCHAR(30),True,0,Assembly,Supply Chain,0,
+organization.departments,is_active,BOOLEAN,True,0,true,true,0,
+organization.departments,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+organization.departments,updated_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+organization.employees,employee_id,BIGINT,True,0,1,6000,0,
+organization.employees,employee_number,VARCHAR(30),True,0,EMP-000001,EMP-006000,0,
+organization.employees,legal_entity_id,BIGINT,True,0,1,12,0,organization.legal_entities
+organization.employees,department_id,BIGINT,True,0,1,180,0,organization.departments
+organization.employees,plant_id,BIGINT,False,0,1,40,0,organization.plants
+organization.employees,work_location_id,BIGINT,True,0,1,94,0,master_data.locations
+organization.employees,manager_employee_id,BIGINT,False,40,1,40,0,organization.employees
+organization.employees,first_name,VARCHAR(80),True,0,Amelia,Yuki,0,
+organization.employees,middle_name,VARCHAR(80),False,6000,,,0,
+organization.employees,last_name,VARCHAR(80),True,0,Brown,Wong,0,
+organization.employees,work_email,VARCHAR(160),False,0,employee.1000@novatech.example,employee.9@novatech.example,0,
+organization.employees,employment_type,VARCHAR(20),True,0,Permanent,Permanent,0,
+organization.employees,job_title,VARCHAR(120),True,0,Engineer,Technician,0,
+organization.employees,grade_code,VARCHAR(20),False,0,G1,G6,0,
+organization.employees,hire_date,DATE,True,0,2020-01-01,2020-10-26,0,
+organization.employees,termination_date,DATE,False,6000,,,0,
+organization.employees,employment_status,VARCHAR(20),True,0,Active,Active,0,
+organization.employees,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+organization.employees,updated_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+organization.shifts,shift_id,BIGINT,True,0,1,6,0,
+organization.shifts,shift_code,VARCHAR(20),True,0,S1,S6,0,
+organization.shifts,shift_name,VARCHAR(80),True,0,Day A,Swing B,0,
+organization.shifts,start_time,TIME,True,0,06:00:00,23:00:00,0,
+organization.shifts,end_time,TIME,True,0,06:00:00,23:00:00,0,
+organization.shifts,break_minutes,SMALLINT,True,0,30,30,0,
+organization.shifts,crosses_midnight,BOOLEAN,True,0,false,true,0,
+organization.shifts,is_active,BOOLEAN,True,0,true,true,0,
+organization.employee_shift_assignments,assignment_id,BIGINT,True,0,1,18000,0,
+organization.employee_shift_assignments,employee_id,BIGINT,True,0,1,6000,0,organization.employees
+organization.employee_shift_assignments,shift_id,BIGINT,True,0,1,6,0,organization.shifts
+organization.employee_shift_assignments,plant_id,BIGINT,False,0,1,40,0,organization.plants
+organization.employee_shift_assignments,effective_from,DATE,True,0,2022-01-01,2026-01-01,0,
+organization.employee_shift_assignments,effective_to,DATE,False,6000,2023-12-31,2025-12-31,0,
+organization.employee_shift_assignments,assignment_status,VARCHAR(20),True,0,Closed,Current,0,
+organization.employee_shift_assignments,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+organization.employee_attendance,attendance_id,BIGINT,True,0,1,6000000,0,
+organization.employee_attendance,employee_id,BIGINT,True,0,1,6000,0,organization.employees
+organization.employee_attendance,attendance_date,DATE,True,0,2022-01-03,2026-12-31,0,
+organization.employee_attendance,shift_id,BIGINT,False,0,1,6,0,organization.shifts
+organization.employee_attendance,plant_id,BIGINT,False,0,1,40,0,organization.plants
+organization.employee_attendance,attendance_status,VARCHAR(20),True,0,Absent,Present,0,
+organization.employee_attendance,check_in_at,TIMESTAMP,False,61855,2022-01-03 06:00:00,2026-12-31 23:00:00,0,
+organization.employee_attendance,check_out_at,TIMESTAMP,False,61855,2022-01-03 14:00:00,2027-01-01 07:30:00,0,
+organization.employee_attendance,overtime_minutes,INTEGER,True,0,0,30,0,
+organization.employee_attendance,source_system,VARCHAR(40),True,0,Plant timeclock,Plant timeclock,0,
+organization.employee_attendance,created_at,TIMESTAMP,True,0,2022-01-05 00:00:00,2027-01-02 00:00:00,0,
+product.product_categories,category_id,BIGINT,True,0,1,80,0,
+product.product_categories,category_code,VARCHAR(30),True,0,PRCA-000001,PRCA-000080,0,
+product.product_categories,category_name,VARCHAR(120),True,0,Actuator systems 1,Valve systems 8,0,
+product.product_categories,parent_category_id,BIGINT,False,10,1,10,0,product.product_categories
+product.product_categories,category_description,TEXT,False,80,,,0,
+product.product_categories,is_active,BOOLEAN,True,0,true,true,0,
+product.product_categories,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+product.product_families,family_id,BIGINT,True,0,1,40,0,
+product.product_families,family_code,VARCHAR(30),True,0,PRFA-000001,PRFA-000040,0,
+product.product_families,family_name,VARCHAR(120),True,0,Actuator series 1,Valve series 4,0,
+product.product_families,category_id,BIGINT,True,0,1,40,0,product.product_categories
+product.product_families,family_description,TEXT,False,40,,,0,
+product.product_families,is_active,BOOLEAN,True,0,true,true,0,
+product.product_families,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+product.products,product_id,BIGINT,True,0,1,2500,0,
+product.products,product_code,VARCHAR(40),True,0,PR-000001,PR-002500,0,
+product.products,product_name,VARCHAR(180),True,0,Actuator assembly 10,Valve component 2493,0,
+product.products,product_description,TEXT,False,2500,,,0,
+product.products,category_id,BIGINT,True,0,1,40,0,product.product_categories
+product.products,family_id,BIGINT,False,0,1,40,0,product.product_families
+product.products,product_type,VARCHAR(30),True,0,Finished good,Purchased component,0,
+product.products,base_uom_id,BIGINT,True,0,1,1,0,master_data.units_of_measure
+product.products,inventory_item,BOOLEAN,True,0,true,true,0,
+product.products,lot_controlled,BOOLEAN,True,0,true,true,0,
+product.products,serial_controlled,BOOLEAN,True,0,false,false,0,
+product.products,make_or_buy,VARCHAR(10),True,0,Buy,Make,0,
+product.products,lifecycle_status,VARCHAR(20),True,0,Active,Active,0,
+product.products,launch_date,DATE,False,0,2022-01-01,2022-01-01,0,
+product.products,discontinue_date,DATE,False,2500,,,0,
+product.products,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+product.products,updated_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+product.product_revisions,product_revision_id,BIGINT,True,0,1,5000,0,
+product.product_revisions,product_id,BIGINT,True,0,1,2500,0,product.products
+product.product_revisions,revision_code,VARCHAR(20),True,0,A,B,0,
+product.product_revisions,revision_description,TEXT,False,5000,,,0,
+product.product_revisions,effective_from,DATE,True,0,2022-01-01,2024-01-01,0,
+product.product_revisions,effective_to,DATE,False,2500,2023-12-31,2023-12-31,0,
+product.product_revisions,revision_status,VARCHAR(20),True,0,Released,Superseded,0,
+product.product_revisions,approved_by_employee_id,BIGINT,False,0,1,5000,0,organization.employees
+product.product_revisions,approved_at,TIMESTAMP,False,0,2022-01-01,2024-01-01,0,
+product.product_revisions,created_at,TIMESTAMP,True,0,2022-01-01,2024-01-01,0,
+product.product_attributes,attribute_id,BIGINT,True,0,1,60,0,
+product.product_attributes,attribute_code,VARCHAR(40),True,0,PRAT-000001,PRAT-000060,0,
+product.product_attributes,attribute_name,VARCHAR(120),True,0,Bore depth position 1,Wall thickness position 9,0,
+product.product_attributes,data_type,VARCHAR(20),True,0,Numeric,Numeric,0,
+product.product_attributes,uom_id,BIGINT,False,0,23,23,0,master_data.units_of_measure
+product.product_attributes,is_required,BOOLEAN,True,0,true,true,0,
+product.product_attributes,is_active,BOOLEAN,True,0,true,true,0,
+product.product_attributes,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+product.product_attribute_values,product_attribute_value_id,BIGINT,True,0,1,30000,0,
+product.product_attribute_values,product_id,BIGINT,True,0,1,2500,0,product.products
+product.product_attribute_values,product_revision_id,BIGINT,False,0,1,5000,0,product.product_revisions
+product.product_attribute_values,attribute_id,BIGINT,True,0,1,60,0,product.product_attributes
+product.product_attribute_values,value_text,TEXT,False,30000,,,0,
+product.product_attribute_values,value_number,"NUMERIC(20,6)",False,0,2.5,77.25,0,
+product.product_attribute_values,value_boolean,BOOLEAN,False,30000,,,0,
+product.product_attribute_values,value_date,DATE,False,30000,,,0,
+product.product_attribute_values,created_at,TIMESTAMP,True,0,2022-01-01,2024-01-01,0,
+product.bills_of_materials,bom_id,BIGINT,True,0,1,3000,0,
+product.bills_of_materials,bom_code,VARCHAR(40),True,0,BIOFMA-000001,BIOFMA-003000,0,
+product.bills_of_materials,parent_product_id,BIGINT,True,0,1,1500,0,product.products
+product.bills_of_materials,parent_product_revision_id,BIGINT,False,0,1,4000,0,product.product_revisions
+product.bills_of_materials,bom_version,VARCHAR(20),True,0,A,B,0,
+product.bills_of_materials,bom_type,VARCHAR(20),True,0,Manufacturing,Manufacturing,0,
+product.bills_of_materials,output_quantity,"NUMERIC(18,6)",True,0,1,1,0,
+product.bills_of_materials,output_uom_id,BIGINT,True,0,1,1,0,master_data.units_of_measure
+product.bills_of_materials,effective_from,DATE,True,0,2022-01-01,2024-01-01,0,
+product.bills_of_materials,effective_to,DATE,False,1500,2023-12-31,2023-12-31,0,
+product.bills_of_materials,bom_status,VARCHAR(20),True,0,Released,Superseded,0,
+product.bills_of_materials,created_at,TIMESTAMP,True,0,2022-01-01,2024-01-01,0,
+product.bills_of_materials,updated_at,TIMESTAMP,True,0,2022-01-01,2024-01-01,0,
+product.bom_components,bom_component_id,BIGINT,True,0,1,45000,0,
+product.bom_components,bom_id,BIGINT,True,0,1,3000,0,product.bills_of_materials
+product.bom_components,line_number,INTEGER,True,0,1,15,0,
+product.bom_components,component_product_id,BIGINT,True,0,1501,2500,0,product.products
+product.bom_components,component_product_revision_id,BIGINT,False,0,1501,5000,0,product.product_revisions
+product.bom_components,quantity_per_output,"NUMERIC(18,6)",True,0,1,3,0,
+product.bom_components,component_uom_id,BIGINT,True,0,1,1,0,master_data.units_of_measure
+product.bom_components,scrap_percentage,"NUMERIC(7,4)",True,0,0,0.75,0,
+product.bom_components,issue_method,VARCHAR(20),True,0,Backflush,Backflush,0,
+product.bom_components,is_optional,BOOLEAN,True,0,false,true,0,
+product.bom_components,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+product.product_plant_settings,product_plant_setting_id,BIGINT,True,0,1,10000,0,
+product.product_plant_settings,product_id,BIGINT,True,0,1,2500,0,product.products
+product.product_plant_settings,plant_id,BIGINT,True,0,1,40,0,organization.plants
+product.product_plant_settings,planning_method,VARCHAR(20),True,0,MRP,MRP,0,
+product.product_plant_settings,make_or_buy,VARCHAR(10),True,0,Buy,Make,0,
+product.product_plant_settings,lead_time_days,INTEGER,True,0,4,17,0,
+product.product_plant_settings,minimum_order_quantity,"NUMERIC(18,6)",True,0,10,14,0,
+product.product_plant_settings,safety_stock_quantity,"NUMERIC(18,6)",True,0,25,80,0,
+product.product_plant_settings,preferred_supplier_id,BIGINT,False,6000,1,100,0,supplier.suppliers
+product.product_plant_settings,is_active,BOOLEAN,True,0,true,true,0,
+product.product_plant_settings,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+product.product_plant_settings,updated_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+supplier.supplier_categories,supplier_category_id,BIGINT,True,0,1,50,0,
+supplier.supplier_categories,category_code,VARCHAR(30),True,0,SUCA-000001,SUCA-000050,0,
+supplier.supplier_categories,category_name,VARCHAR(120),True,0,Actuator sourcing tier 1,Valve sourcing tier 5,0,
+supplier.supplier_categories,parent_category_id,BIGINT,False,10,1,10,0,supplier.supplier_categories
+supplier.supplier_categories,category_description,TEXT,False,50,,,0,
+supplier.supplier_categories,is_active,BOOLEAN,True,0,true,true,0,
+supplier.supplier_categories,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+supplier.suppliers,supplier_id,BIGINT,True,0,1,1200,0,
+supplier.suppliers,supplier_code,VARCHAR(40),True,0,SU-000001,SU-001200,0,
+supplier.suppliers,supplier_name,VARCHAR(180),True,0,Alpine Components 1038,Vantage Motion 976,0,
+supplier.suppliers,supplier_legal_name,VARCHAR(200),False,0,Alpine Components 1038 Ltd,Vantage Motion 976 Ltd,0,
+supplier.suppliers,supplier_category_id,BIGINT,True,0,1,50,0,supplier.supplier_categories
+supplier.suppliers,country_id,BIGINT,True,0,1,30,0,master_data.countries
+supplier.suppliers,tax_registration_number,VARCHAR(80),False,1200,,,0,
+supplier.suppliers,registration_number,VARCHAR(80),False,1200,,,0,
+supplier.suppliers,supplier_type,VARCHAR(25),True,0,Component manufacturer,Component manufacturer,0,
+supplier.suppliers,supplier_status,VARCHAR(20),True,0,Approved,Approved,0,
+supplier.suppliers,risk_rating,VARCHAR(15),False,0,High,Medium,0,
+supplier.suppliers,onboarding_date,DATE,False,0,2021-06-01,2021-06-01,0,
+supplier.suppliers,approval_date,DATE,False,0,2021-07-01,2021-07-01,0,
+supplier.suppliers,approved_by_employee_id,BIGINT,False,0,1,1200,0,organization.employees
+supplier.suppliers,website_url,VARCHAR(250),False,1200,,,0,
+supplier.suppliers,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+supplier.suppliers,updated_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+supplier.supplier_sites,supplier_site_id,BIGINT,True,0,1,2400,0,
+supplier.supplier_sites,supplier_id,BIGINT,True,0,1,1200,0,supplier.suppliers
+supplier.supplier_sites,site_code,VARCHAR(30),True,0,SUSI-000001,SUSI-002400,0,
+supplier.supplier_sites,site_name,VARCHAR(150),True,0,Alexandria Supply Centre 1017,Wroclaw Supply Centre 979,0,
+supplier.supplier_sites,location_id,BIGINT,False,0,1,60,0,master_data.locations
+supplier.supplier_sites,address_line_1,VARCHAR(180),False,0,100 Industrial Avenue,99 Industrial Avenue,0,
+supplier.supplier_sites,address_line_2,VARCHAR(180),False,2400,,,0,
+supplier.supplier_sites,city,VARCHAR(100),False,0,Alexandria,Wroclaw,0,
+supplier.supplier_sites,state_region,VARCHAR(100),False,2400,,,0,
+supplier.supplier_sites,postal_code,VARCHAR(30),False,2400,,,0,
+supplier.supplier_sites,country_id,BIGINT,True,0,1,30,0,master_data.countries
+supplier.supplier_sites,site_type,VARCHAR(25),True,0,Distribution,Production,0,
+supplier.supplier_sites,is_primary,BOOLEAN,True,0,false,true,0,
+supplier.supplier_sites,is_active,BOOLEAN,True,0,true,true,0,
+supplier.supplier_sites,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+supplier.supplier_contacts,supplier_contact_id,BIGINT,True,0,1,3600,0,
+supplier.supplier_contacts,supplier_id,BIGINT,True,0,1,1200,0,supplier.suppliers
+supplier.supplier_contacts,supplier_site_id,BIGINT,False,0,1,2400,0,supplier.supplier_sites
+supplier.supplier_contacts,first_name,VARCHAR(80),True,0,Amina,Sara,0,
+supplier.supplier_contacts,last_name,VARCHAR(80),True,0,Liu,Weber,0,
+supplier.supplier_contacts,job_title,VARCHAR(120),False,0,Account Manager,Site Manager,0,
+supplier.supplier_contacts,department_name,VARCHAR(100),False,3600,,,0,
+supplier.supplier_contacts,email,VARCHAR(160),False,0,contact.1000@supplier.example,contact.9@supplier.example,0,
+supplier.supplier_contacts,phone,VARCHAR(40),False,3600,,,0,
+supplier.supplier_contacts,contact_role,VARCHAR(25),True,0,Billing,Operations,0,
+supplier.supplier_contacts,is_primary,BOOLEAN,True,0,false,true,0,
+supplier.supplier_contacts,is_active,BOOLEAN,True,0,true,true,0,
+supplier.supplier_contacts,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+supplier.supplier_certifications,supplier_certification_id,BIGINT,True,0,1,2400,0,
+supplier.supplier_certifications,supplier_id,BIGINT,True,0,1,1200,0,supplier.suppliers
+supplier.supplier_certifications,certification_type,VARCHAR(60),True,0,ISO 14001,ISO 9001,0,
+supplier.supplier_certifications,certification_number,VARCHAR(100),False,0,CERT-000001,CERT-002400,0,
+supplier.supplier_certifications,issuing_body,VARCHAR(150),False,0,Industrial Certification Council,Industrial Certification Council,0,
+supplier.supplier_certifications,issue_date,DATE,False,0,2024-01-01,2024-01-01,0,
+supplier.supplier_certifications,expiry_date,DATE,False,0,2026-12-31,2026-12-31,0,
+supplier.supplier_certifications,certification_status,VARCHAR(20),True,0,Valid,Valid,0,
+supplier.supplier_certifications,document_reference,VARCHAR(250),False,2400,,,0,
+supplier.supplier_certifications,verified_by_employee_id,BIGINT,False,0,1,2400,0,organization.employees
+supplier.supplier_certifications,verified_at,TIMESTAMP,False,0,2024-01-05,2024-01-05,0,
+supplier.supplier_certifications,created_at,TIMESTAMP,True,0,2024-01-05,2024-01-05,0,
+supplier.supplier_products,supplier_product_id,BIGINT,True,0,1,12000,0,
+supplier.supplier_products,supplier_id,BIGINT,True,0,1,1200,0,supplier.suppliers
+supplier.supplier_products,product_id,BIGINT,True,0,1501,2500,0,product.products
+supplier.supplier_products,supplier_product_code,VARCHAR(60),False,12000,,,0,
+supplier.supplier_products,supplier_product_description,VARCHAR(180),False,12000,,,0,
+supplier.supplier_products,purchase_uom_id,BIGINT,True,0,1,1,0,master_data.units_of_measure
+supplier.supplier_products,minimum_order_quantity,"NUMERIC(18,6)",True,0,1,5,0,
+supplier.supplier_products,standard_lead_time_days,INTEGER,True,0,4,17,0,
+supplier.supplier_products,last_quoted_price,"NUMERIC(20,6)",False,0,20,199,0,
+supplier.supplier_products,price_currency_id,BIGINT,False,0,15,15,0,master_data.currencies
+supplier.supplier_products,valid_from,DATE,False,0,2022-01-01,2022-01-01,0,
+supplier.supplier_products,valid_to,DATE,False,12000,,,0,
+supplier.supplier_products,is_preferred,BOOLEAN,True,0,false,true,0,
+supplier.supplier_products,supplier_product_status,VARCHAR(20),True,0,Approved,Approved,0,
+supplier.supplier_products,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+supplier.supplier_products,updated_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+supplier.supplier_performance_reviews,supplier_performance_review_id,BIGINT,True,0,1,6000,0,
+supplier.supplier_performance_reviews,supplier_id,BIGINT,True,0,1,1200,0,supplier.suppliers
+supplier.supplier_performance_reviews,review_period_start,DATE,True,0,2022-01-01,2026-01-01,0,
+supplier.supplier_performance_reviews,review_period_end,DATE,True,0,2022-12-31,2026-12-31,0,
+supplier.supplier_performance_reviews,plant_id,BIGINT,False,0,1,40,0,organization.plants
+supplier.supplier_performance_reviews,quality_score,"NUMERIC(5,2)",False,0,75,99,0,
+supplier.supplier_performance_reviews,delivery_score,"NUMERIC(5,2)",False,0,70,99,0,
+supplier.supplier_performance_reviews,cost_score,"NUMERIC(5,2)",False,0,80,99,0,
+supplier.supplier_performance_reviews,service_score,"NUMERIC(5,2)",False,0,78,99,0,
+supplier.supplier_performance_reviews,overall_score,"NUMERIC(5,2)",False,0,75.75,99,0,
+supplier.supplier_performance_reviews,review_status,VARCHAR(20),True,0,Final,Final,0,
+supplier.supplier_performance_reviews,reviewed_by_employee_id,BIGINT,False,0,1,6000,0,organization.employees
+supplier.supplier_performance_reviews,review_comments,TEXT,False,6000,,,0,
+supplier.supplier_performance_reviews,created_at,TIMESTAMP,True,0,2022-12-31,2026-12-31,0,
+supplier.supplier_risk_assessments,supplier_risk_assessment_id,BIGINT,True,0,1,4800,0,
+supplier.supplier_risk_assessments,supplier_id,BIGINT,True,0,1,1200,0,supplier.suppliers
+supplier.supplier_risk_assessments,assessment_date,DATE,True,0,2022-03-01,2025-03-01,0,
+supplier.supplier_risk_assessments,risk_category,VARCHAR(30),True,0,Capacity,Logistics,0,
+supplier.supplier_risk_assessments,risk_level,VARCHAR(15),True,0,High,Medium,0,
+supplier.supplier_risk_assessments,risk_score,"NUMERIC(5,2)",False,0,10,89,0,
+supplier.supplier_risk_assessments,mitigation_action,TEXT,False,0,Maintain buffer stock,Review recovery plan,0,
+supplier.supplier_risk_assessments,assessment_status,VARCHAR(20),True,0,Reviewed,Reviewed,0,
+supplier.supplier_risk_assessments,assessed_by_employee_id,BIGINT,False,0,1,4800,0,organization.employees
+supplier.supplier_risk_assessments,next_review_date,DATE,False,0,2023-03-01,2026-03-01,0,
+supplier.supplier_risk_assessments,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+procurement.purchase_requisitions,requisition_id,BIGINT,True,0,1,18000,0,
+procurement.purchase_requisitions,requisition_number,VARCHAR(40),True,0,PURE-000001,PURE-018000,0,
+procurement.purchase_requisitions,legal_entity_id,BIGINT,True,0,1,12,0,organization.legal_entities
+procurement.purchase_requisitions,plant_id,BIGINT,True,0,1,40,0,organization.plants
+procurement.purchase_requisitions,requested_by_employee_id,BIGINT,True,0,20,3999,0,organization.employees
+procurement.purchase_requisitions,requisition_date,DATE,True,0,2022-01-01,2026-10-06,0,
+procurement.purchase_requisitions,required_by_date,DATE,False,0,2022-01-21,2026-10-26,0,
+procurement.purchase_requisitions,requisition_status,VARCHAR(20),True,0,Approved,Approved,0,
+procurement.purchase_requisitions,priority,VARCHAR(15),True,0,High,Normal,0,
+procurement.purchase_requisitions,business_justification,TEXT,False,0,Replenish production components,Replenish production components,0,
+procurement.purchase_requisitions,approved_by_employee_id,BIGINT,False,0,1,6000,0,organization.employees
+procurement.purchase_requisitions,approved_at,TIMESTAMP,False,0,2022-01-02,2026-10-07,0,
+procurement.purchase_requisitions,created_at,TIMESTAMP,True,0,2022-01-01,2026-10-06,0,
+procurement.purchase_requisitions,updated_at,TIMESTAMP,True,0,2022-01-02,2026-10-07,0,
+procurement.purchase_requisition_lines,requisition_line_id,BIGINT,True,0,1,45000,0,
+procurement.purchase_requisition_lines,requisition_id,BIGINT,True,0,1,18000,0,procurement.purchase_requisitions
+procurement.purchase_requisition_lines,line_number,INTEGER,True,0,1,3,0,
+procurement.purchase_requisition_lines,product_id,BIGINT,True,0,1501,2493,0,product.products
+procurement.purchase_requisition_lines,requested_quantity,"NUMERIC(18,6)",True,0,100,120,0,
+procurement.purchase_requisition_lines,requested_uom_id,BIGINT,True,0,1,1,0,master_data.units_of_measure
+procurement.purchase_requisition_lines,estimated_unit_price,"NUMERIC(20,6)",False,0,21,197,0,
+procurement.purchase_requisition_lines,estimated_currency_id,BIGINT,False,0,15,15,0,master_data.currencies
+procurement.purchase_requisition_lines,preferred_supplier_id,BIGINT,False,0,1,1200,0,supplier.suppliers
+procurement.purchase_requisition_lines,line_status,VARCHAR(20),True,0,Approved,Approved,0,
+procurement.purchase_requisition_lines,created_at,TIMESTAMP,True,0,2022-01-01,2026-10-06,0,
+procurement.purchase_orders,purchase_order_id,BIGINT,True,0,1,30000,0,
+procurement.purchase_orders,po_number,VARCHAR(40),True,0,PUOR-000001,PUOR-030000,0,
+procurement.purchase_orders,legal_entity_id,BIGINT,True,0,1,12,0,organization.legal_entities
+procurement.purchase_orders,plant_id,BIGINT,True,0,1,40,0,organization.plants
+procurement.purchase_orders,supplier_id,BIGINT,True,0,1,1200,0,supplier.suppliers
+procurement.purchase_orders,supplier_site_id,BIGINT,False,0,1,1200,0,supplier.supplier_sites
+procurement.purchase_orders,order_date,DATE,True,0,2022-01-03,2026-10-08,0,
+procurement.purchase_orders,expected_delivery_date,DATE,False,0,2022-01-13,2026-10-18,0,
+procurement.purchase_orders,payment_terms,VARCHAR(60),False,0,Net 30,Net 30,0,
+procurement.purchase_orders,incoterm_code,VARCHAR(10),False,0,FCA,FCA,0,
+procurement.purchase_orders,order_currency_id,BIGINT,True,0,15,15,0,master_data.currencies
+procurement.purchase_orders,exchange_rate_to_functional,"NUMERIC(20,10)",True,0,1,1,0,
+procurement.purchase_orders,po_status,VARCHAR(20),True,0,Open,Received,0,
+procurement.purchase_orders,buyer_employee_id,BIGINT,True,0,20,3999,0,organization.employees
+procurement.purchase_orders,approved_by_employee_id,BIGINT,False,0,1,6000,0,organization.employees
+procurement.purchase_orders,approved_at,TIMESTAMP,False,0,2022-01-03,2026-10-08,0,
+procurement.purchase_orders,source_requisition_id,BIGINT,False,0,1,18000,0,procurement.purchase_requisitions
+procurement.purchase_orders,header_notes,TEXT,False,30000,,,0,
+procurement.purchase_orders,created_at,TIMESTAMP,True,0,2022-01-03,2026-10-08,0,
+procurement.purchase_orders,updated_at,TIMESTAMP,True,0,2022-01-03,2026-10-08,0,
+procurement.purchase_order_lines,po_line_id,BIGINT,True,0,1,90000,0,
+procurement.purchase_order_lines,purchase_order_id,BIGINT,True,0,1,30000,0,procurement.purchase_orders
+procurement.purchase_order_lines,line_number,INTEGER,True,0,1,3,0,
+procurement.purchase_order_lines,product_id,BIGINT,True,0,1501,2493,0,product.products
+procurement.purchase_order_lines,supplier_product_id,BIGINT,False,0,1,11993,0,supplier.supplier_products
+procurement.purchase_order_lines,ordered_quantity,"NUMERIC(18,6)",True,0,120,120,0,
+procurement.purchase_order_lines,order_uom_id,BIGINT,True,0,1,1,0,master_data.units_of_measure
+procurement.purchase_order_lines,unit_price,"NUMERIC(20,6)",True,0,21,197,0,
+procurement.purchase_order_lines,discount_percentage,"NUMERIC(7,4)",True,0,0,0,0,
+procurement.purchase_order_lines,tax_percentage,"NUMERIC(7,4)",True,0,5,5,0,
+procurement.purchase_order_lines,promised_delivery_date,DATE,False,0,2022-01-13,2026-10-18,0,
+procurement.purchase_order_lines,line_status,VARCHAR(20),True,0,Open,Received,0,
+procurement.purchase_order_lines,created_at,TIMESTAMP,True,0,2022-01-03,2026-10-08,0,
+procurement.goods_receipts,goods_receipt_id,BIGINT,True,0,1,27000,0,
+procurement.goods_receipts,receipt_number,VARCHAR(40),True,0,GORE-000001,GORE-027000,0,
+procurement.goods_receipts,purchase_order_id,BIGINT,True,0,1,27000,0,procurement.purchase_orders
+procurement.goods_receipts,plant_id,BIGINT,True,0,1,40,0,organization.plants
+procurement.goods_receipts,receipt_date,DATE,True,0,2022-01-13,2026-10-18,0,
+procurement.goods_receipts,received_by_employee_id,BIGINT,True,0,40,4799,0,organization.employees
+procurement.goods_receipts,supplier_delivery_note,VARCHAR(80),False,27000,,,0,
+procurement.goods_receipts,receipt_status,VARCHAR(20),True,0,Posted,Posted,0,
+procurement.goods_receipts,inspection_required,BOOLEAN,True,0,true,true,0,
+procurement.goods_receipts,receipt_notes,TEXT,False,27000,,,0,
+procurement.goods_receipts,created_at,TIMESTAMP,True,0,2022-01-13,2026-10-18,0,
+procurement.goods_receipt_lines,goods_receipt_line_id,BIGINT,True,0,1,85000,0,
+procurement.goods_receipt_lines,goods_receipt_id,BIGINT,True,0,1,27000,0,procurement.goods_receipts
+procurement.goods_receipt_lines,po_line_id,BIGINT,True,0,1,81000,0,procurement.purchase_order_lines
+procurement.goods_receipt_lines,received_quantity,"NUMERIC(18,6)",True,0,60,120,0,
+procurement.goods_receipt_lines,accepted_quantity,"NUMERIC(18,6)",True,0,58,120,0,
+procurement.goods_receipt_lines,rejected_quantity,"NUMERIC(18,6)",True,0,0,2,0,
+procurement.goods_receipt_lines,receipt_uom_id,BIGINT,True,0,1,1,0,master_data.units_of_measure
+procurement.goods_receipt_lines,batch_lot_number,VARCHAR(80),False,0,LOT-001501,LOT-024999,0,
+procurement.goods_receipt_lines,expiry_date,DATE,False,85000,,,0,
+procurement.goods_receipt_lines,inspection_status,VARCHAR(20),True,0,Accepted,Partial accept,0,
+procurement.goods_receipt_lines,created_at,TIMESTAMP,True,0,2022-01-13,2026-10-18,0,
+procurement.supplier_invoices,supplier_invoice_id,BIGINT,True,0,1,28000,0,
+procurement.supplier_invoices,supplier_id,BIGINT,True,0,1,1200,0,supplier.suppliers
+procurement.supplier_invoices,purchase_order_id,BIGINT,False,0,1,28000,0,procurement.purchase_orders
+procurement.supplier_invoices,supplier_invoice_number,VARCHAR(80),True,0,SUIN-000001,SUIN-028000,0,
+procurement.supplier_invoices,invoice_date,DATE,True,0,2022-01-15,2026-10-20,0,
+procurement.supplier_invoices,due_date,DATE,False,0,2022-02-14,2026-11-19,0,
+procurement.supplier_invoices,invoice_currency_id,BIGINT,True,0,15,15,0,master_data.currencies
+procurement.supplier_invoices,invoice_amount,"NUMERIC(20,6)",True,0,7686,69552,0,
+procurement.supplier_invoices,tax_amount,"NUMERIC(20,6)",True,0,366,3312,0,
+procurement.supplier_invoices,invoice_status,VARCHAR(20),True,0,Posted,Posted,0,
+procurement.supplier_invoices,matched_by_employee_id,BIGINT,False,0,1,6000,0,organization.employees
+procurement.supplier_invoices,matched_at,TIMESTAMP,False,0,2022-01-15,2026-10-20,0,
+procurement.supplier_invoices,created_at,TIMESTAMP,True,0,2022-01-15,2026-10-20,0,
+procurement.supplier_invoice_lines,supplier_invoice_line_id,BIGINT,True,0,1,80000,0,
+procurement.supplier_invoice_lines,supplier_invoice_id,BIGINT,True,0,1,28000,0,procurement.supplier_invoices
+procurement.supplier_invoice_lines,invoice_line_number,INTEGER,True,0,1,3,0,
+procurement.supplier_invoice_lines,po_line_id,BIGINT,False,0,1,83999,0,procurement.purchase_order_lines
+procurement.supplier_invoice_lines,product_id,BIGINT,False,0,1501,2493,0,product.products
+procurement.supplier_invoice_lines,invoiced_quantity,"NUMERIC(18,6)",False,0,120,120,0,
+procurement.supplier_invoice_lines,invoice_uom_id,BIGINT,False,0,1,1,0,master_data.units_of_measure
+procurement.supplier_invoice_lines,unit_price,"NUMERIC(20,6)",False,0,21,197,0,
+procurement.supplier_invoice_lines,line_amount,"NUMERIC(20,6)",True,0,2520,23640,0,
+procurement.supplier_invoice_lines,tax_amount,"NUMERIC(20,6)",True,0,126,1182,0,
+procurement.supplier_invoice_lines,created_at,TIMESTAMP,True,0,2022-01-15,2026-10-20,0,
+procurement.purchase_returns,purchase_return_id,BIGINT,True,0,1,3500,0,
+procurement.purchase_returns,return_number,VARCHAR(40),True,0,PURE-000001,PURE-003500,0,
+procurement.purchase_returns,supplier_id,BIGINT,True,0,1,1200,0,supplier.suppliers
+procurement.purchase_returns,purchase_order_id,BIGINT,False,0,1,3500,0,procurement.purchase_orders
+procurement.purchase_returns,goods_receipt_id,BIGINT,False,0,1,3500,0,procurement.goods_receipts
+procurement.purchase_returns,return_date,DATE,True,0,2022-01-16,2026-10-21,0,
+procurement.purchase_returns,return_reason,VARCHAR(30),True,0,Handling damage,Supplier deviation,0,
+procurement.purchase_returns,return_status,VARCHAR(20),True,0,Approved,Approved,0,
+procurement.purchase_returns,initiated_by_employee_id,BIGINT,True,0,1,3500,0,organization.employees
+procurement.purchase_returns,approved_by_employee_id,BIGINT,False,0,1,3500,0,organization.employees
+procurement.purchase_returns,return_notes,TEXT,False,3500,,,0,
+procurement.purchase_returns,created_at,TIMESTAMP,True,0,2022-01-16,2026-10-21,0,
+procurement.purchase_return_lines,purchase_return_line_id,BIGINT,True,0,1,7000,0,
+procurement.purchase_return_lines,purchase_return_id,BIGINT,True,0,1,3500,0,procurement.purchase_returns
+procurement.purchase_return_lines,goods_receipt_line_id,BIGINT,False,0,1,10499,0,procurement.goods_receipt_lines
+procurement.purchase_return_lines,po_line_id,BIGINT,False,0,1,10499,0,procurement.purchase_order_lines
+procurement.purchase_return_lines,product_id,BIGINT,True,0,1501,2492,0,product.products
+procurement.purchase_return_lines,return_quantity,"NUMERIC(18,6)",True,0,1,2,0,
+procurement.purchase_return_lines,return_uom_id,BIGINT,True,0,1,1,0,master_data.units_of_measure
+procurement.purchase_return_lines,estimated_unit_value,"NUMERIC(20,6)",False,0,24,197,0,
+procurement.purchase_return_lines,created_at,TIMESTAMP,True,0,2022-01-16,2026-10-21,0,
+inventory.warehouses,warehouse_id,BIGINT,True,0,1,120,0,
+inventory.warehouses,warehouse_code,VARCHAR(30),True,0,WA-000001,WA-000120,0,
+inventory.warehouses,warehouse_name,VARCHAR(150),True,0,Novatech Bangkok Plant 20 Dispatch,Novatech Stuttgart Plant 35 Stores,0,
+inventory.warehouses,plant_id,BIGINT,True,0,1,40,0,organization.plants
+inventory.warehouses,location_id,BIGINT,False,0,1,94,0,master_data.locations
+inventory.warehouses,warehouse_type,VARCHAR(25),True,0,Dispatch,Stores,0,
+inventory.warehouses,warehouse_status,VARCHAR(20),True,0,Active,Active,0,
+inventory.warehouses,is_quarantine_warehouse,BOOLEAN,True,0,false,true,0,
+inventory.warehouses,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+inventory.warehouses,updated_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+inventory.storage_locations,storage_location_id,BIGINT,True,0,1,2400,0,
+inventory.storage_locations,warehouse_id,BIGINT,True,0,1,120,0,inventory.warehouses
+inventory.storage_locations,location_code,VARCHAR(40),True,0,STLO-000001,STLO-002400,0,
+inventory.storage_locations,location_name,VARCHAR(120),True,0,Bay 1,Bay 9,0,
+inventory.storage_locations,zone_code,VARCHAR(30),False,0,Z1,Z4,0,
+inventory.storage_locations,aisle_code,VARCHAR(30),False,0,A1,A5,0,
+inventory.storage_locations,rack_code,VARCHAR(30),False,0,R1,R9,0,
+inventory.storage_locations,bin_code,VARCHAR(30),False,0,BIN-000001,BIN-002400,0,
+inventory.storage_locations,storage_location_type,VARCHAR(25),True,0,Bin,Bin,0,
+inventory.storage_locations,capacity_quantity,"NUMERIC(18,6)",False,0,100000,100000,0,
+inventory.storage_locations,capacity_uom_id,BIGINT,False,0,1,1,0,master_data.units_of_measure
+inventory.storage_locations,is_active,BOOLEAN,True,0,true,true,0,
+inventory.storage_locations,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+inventory.inventory_lots,inventory_lot_id,BIGINT,True,0,1,25000,0,
+inventory.inventory_lots,product_id,BIGINT,True,0,1,2500,0,product.products
+inventory.inventory_lots,lot_number,VARCHAR(80),True,0,LOT-000001,LOT-025000,0,
+inventory.inventory_lots,supplier_id,BIGINT,False,21400,1,1200,0,supplier.suppliers
+inventory.inventory_lots,manufacture_date,DATE,False,0,2021-12-01,2021-12-01,0,
+inventory.inventory_lots,expiry_date,DATE,False,25000,,,0,
+inventory.inventory_lots,quality_status,VARCHAR(20),True,0,Released,Released,0,
+inventory.inventory_lots,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+inventory.inventory_balances,inventory_balance_id,BIGINT,True,0,1,180000,0,
+inventory.inventory_balances,product_id,BIGINT,True,0,1,2500,0,product.products
+inventory.inventory_balances,warehouse_id,BIGINT,True,0,1,120,0,inventory.warehouses
+inventory.inventory_balances,storage_location_id,BIGINT,False,0,1,177,0,inventory.storage_locations
+inventory.inventory_balances,inventory_lot_id,BIGINT,False,0,1,24999,0,inventory.inventory_lots
+inventory.inventory_balances,on_hand_quantity,"NUMERIC(20,6)",True,0,110,2965,0,
+inventory.inventory_balances,reserved_quantity,"NUMERIC(20,6)",True,0,0,0,0,
+inventory.inventory_balances,allocated_quantity,"NUMERIC(20,6)",True,0,0,0,0,
+inventory.inventory_balances,damaged_quantity,"NUMERIC(20,6)",True,0,0,0,0,
+inventory.inventory_balances,inventory_uom_id,BIGINT,True,0,1,1,0,master_data.units_of_measure
+inventory.inventory_balances,last_counted_at,TIMESTAMP,False,180000,,,0,
+inventory.inventory_balances,updated_at,TIMESTAMP,True,0,2026-12-31 23:59:59,2026-12-31 23:59:59,0,
+inventory.inventory_transactions,inventory_transaction_id,BIGINT,True,0,1,1200000,0,
+inventory.inventory_transactions,transaction_number,VARCHAR(50),True,0,IT-000001,IT-999999,0,
+inventory.inventory_transactions,transaction_type,VARCHAR(30),True,0,Component issue,Transfer receipt,0,
+inventory.inventory_transactions,transaction_date,TIMESTAMP,True,0,2022-01-01,2026-12-06,0,
+inventory.inventory_transactions,product_id,BIGINT,True,0,1,2500,0,product.products
+inventory.inventory_transactions,warehouse_id,BIGINT,True,0,1,120,0,inventory.warehouses
+inventory.inventory_transactions,storage_location_id,BIGINT,False,0,1,177,0,inventory.storage_locations
+inventory.inventory_transactions,inventory_lot_id,BIGINT,False,0,1,24999,0,inventory.inventory_lots
+inventory.inventory_transactions,quantity,"NUMERIC(20,6)",True,0,1,4826,0,
+inventory.inventory_transactions,quantity_direction,SMALLINT,True,0,-1,1,0,
+inventory.inventory_transactions,transaction_uom_id,BIGINT,True,0,1,1,0,master_data.units_of_measure
+inventory.inventory_transactions,unit_cost,"NUMERIC(20,6)",False,0,20,199,0,
+inventory.inventory_transactions,cost_currency_id,BIGINT,False,0,15,15,0,master_data.currencies
+inventory.inventory_transactions,source_document_type,VARCHAR(30),False,0,Goods receipt,Stock transfer,0,
+inventory.inventory_transactions,source_document_id,BIGINT,False,0,1,265000,0,
+inventory.inventory_transactions,source_document_line_id,BIGINT,False,475000,1,240000,0,
+inventory.inventory_transactions,performed_by_employee_id,BIGINT,False,0,1,40,0,organization.employees
+inventory.inventory_transactions,transaction_reference,VARCHAR(100),False,1200000,,,0,
+inventory.inventory_transactions,created_at,TIMESTAMP,True,0,2022-01-01,2026-12-06,0,
+inventory.stock_transfers,stock_transfer_id,BIGINT,True,0,1,18000,0,
+inventory.stock_transfers,transfer_number,VARCHAR(50),True,0,STTR-000001,STTR-018000,0,
+inventory.stock_transfers,transfer_date,TIMESTAMP,True,0,2022-01-01,2026-10-06,0,
+inventory.stock_transfers,from_warehouse_id,BIGINT,True,0,1,40,0,inventory.warehouses
+inventory.stock_transfers,to_warehouse_id,BIGINT,True,0,41,80,0,inventory.warehouses
+inventory.stock_transfers,transfer_status,VARCHAR(20),True,0,Received,Received,0,
+inventory.stock_transfers,requested_by_employee_id,BIGINT,True,0,1,6000,0,organization.employees
+inventory.stock_transfers,approved_by_employee_id,BIGINT,False,0,1,6000,0,organization.employees
+inventory.stock_transfers,dispatched_at,TIMESTAMP,False,0,2022-01-01 09:00:00,2026-10-06 09:00:00,0,
+inventory.stock_transfers,received_at,TIMESTAMP,False,0,2022-01-02 11:00:00,2026-10-07 11:00:00,0,
+inventory.stock_transfers,transfer_notes,TEXT,False,18000,,,0,
+inventory.stock_transfers,created_at,TIMESTAMP,True,0,2022-01-01,2026-10-06,0,
+inventory.stock_transfer_lines,stock_transfer_line_id,BIGINT,True,0,1,45000,0,
+inventory.stock_transfer_lines,stock_transfer_id,BIGINT,True,0,1,18000,0,inventory.stock_transfers
+inventory.stock_transfer_lines,line_number,INTEGER,True,0,1,3,0,
+inventory.stock_transfer_lines,product_id,BIGINT,True,0,1,2500,0,product.products
+inventory.stock_transfer_lines,inventory_lot_id,BIGINT,False,0,1,2500,0,inventory.inventory_lots
+inventory.stock_transfer_lines,from_storage_location_id,BIGINT,False,0,1,40,0,inventory.storage_locations
+inventory.stock_transfer_lines,to_storage_location_id,BIGINT,False,0,41,80,0,inventory.storage_locations
+inventory.stock_transfer_lines,transfer_quantity,"NUMERIC(20,6)",True,0,5,19,0,
+inventory.stock_transfer_lines,transfer_uom_id,BIGINT,True,0,1,1,0,master_data.units_of_measure
+inventory.stock_transfer_lines,received_quantity,"NUMERIC(20,6)",True,0,5,19,0,
+inventory.stock_transfer_lines,created_at,TIMESTAMP,True,0,2022-01-01 09:00:00,2026-10-06 09:00:00,0,
+inventory.stock_adjustments,stock_adjustment_id,BIGINT,True,0,1,30000,0,
+inventory.stock_adjustments,adjustment_number,VARCHAR(50),True,0,STAD-000001,STAD-030000,0,
+inventory.stock_adjustments,adjustment_date,TIMESTAMP,True,0,2022-01-01,2026-10-06,0,
+inventory.stock_adjustments,warehouse_id,BIGINT,True,0,1,120,0,inventory.warehouses
+inventory.stock_adjustments,product_id,BIGINT,True,0,1,2500,0,product.products
+inventory.stock_adjustments,storage_location_id,BIGINT,False,0,1,120,0,inventory.storage_locations
+inventory.stock_adjustments,inventory_lot_id,BIGINT,False,0,1,2500,0,inventory.inventory_lots
+inventory.stock_adjustments,system_quantity,"NUMERIC(20,6)",True,0,100,179,0,
+inventory.stock_adjustments,counted_quantity,"NUMERIC(20,6)",True,0,100,179,0,
+inventory.stock_adjustments,adjustment_quantity,"NUMERIC(20,6)",False,0,-1,1,0,
+inventory.stock_adjustments,adjustment_reason,VARCHAR(30),True,0,Count shortage,Count surplus,0,
+inventory.stock_adjustments,adjustment_status,VARCHAR(20),True,0,Posted,Posted,0,
+inventory.stock_adjustments,counted_by_employee_id,BIGINT,True,0,1,6000,0,organization.employees
+inventory.stock_adjustments,approved_by_employee_id,BIGINT,False,0,1,6000,0,organization.employees
+inventory.stock_adjustments,created_at,TIMESTAMP,True,0,2022-01-01,2026-10-06,0,
+inventory.inventory_reservations,inventory_reservation_id,BIGINT,True,0,1,100000,0,
+inventory.inventory_reservations,reservation_number,VARCHAR(50),True,0,INRE-000001,INRE-100000,0,
+inventory.inventory_reservations,product_id,BIGINT,True,0,1,1500,0,product.products
+inventory.inventory_reservations,warehouse_id,BIGINT,True,0,1,12,0,inventory.warehouses
+inventory.inventory_reservations,storage_location_id,BIGINT,False,0,1,12,0,inventory.storage_locations
+inventory.inventory_reservations,inventory_lot_id,BIGINT,False,0,1,1500,0,inventory.inventory_lots
+inventory.inventory_reservations,reserved_quantity,"NUMERIC(20,6)",True,0,20,52,0,
+inventory.inventory_reservations,reservation_uom_id,BIGINT,True,0,1,1,0,master_data.units_of_measure
+inventory.inventory_reservations,source_document_type,VARCHAR(30),True,0,Sales order line,Sales order line,0,
+inventory.inventory_reservations,source_document_id,BIGINT,True,0,1,100000,0,
+inventory.inventory_reservations,reservation_status,VARCHAR(20),True,0,Fulfilled,Fulfilled,0,
+inventory.inventory_reservations,reserved_at,TIMESTAMP,True,0,2022-01-06,2026-10-11,0,
+inventory.inventory_reservations,expires_at,TIMESTAMP,False,0,2022-01-15,2026-10-20,0,
+inventory.inventory_reservations,created_by_employee_id,BIGINT,False,0,1,6000,0,organization.employees
+inventory.cycle_count_headers,cycle_count_id,BIGINT,True,0,1,12000,0,
+inventory.cycle_count_headers,count_number,VARCHAR(50),True,0,CYCOHE-000001,CYCOHE-012000,0,
+inventory.cycle_count_headers,warehouse_id,BIGINT,True,0,1,120,0,inventory.warehouses
+inventory.cycle_count_headers,planned_count_date,DATE,True,0,2022-01-01,2026-10-06,0,
+inventory.cycle_count_headers,count_status,VARCHAR(20),True,0,Closed,Closed,0,
+inventory.cycle_count_headers,count_type,VARCHAR(20),True,0,Cycle count,Cycle count,0,
+inventory.cycle_count_headers,assigned_to_employee_id,BIGINT,False,0,1,6000,0,organization.employees
+inventory.cycle_count_headers,approved_by_employee_id,BIGINT,False,0,1,6000,0,organization.employees
+inventory.cycle_count_headers,completed_at,TIMESTAMP,False,0,2022-01-02,2026-10-07,0,
+inventory.cycle_count_headers,created_at,TIMESTAMP,True,0,2022-01-01,2026-10-06,0,
+inventory.cycle_count_lines,cycle_count_line_id,BIGINT,True,0,1,240000,0,
+inventory.cycle_count_lines,cycle_count_id,BIGINT,True,0,1,12000,0,inventory.cycle_count_headers
+inventory.cycle_count_lines,product_id,BIGINT,True,0,1,2500,0,product.products
+inventory.cycle_count_lines,storage_location_id,BIGINT,False,0,1,2400,0,inventory.storage_locations
+inventory.cycle_count_lines,inventory_lot_id,BIGINT,False,0,1,2500,0,inventory.inventory_lots
+inventory.cycle_count_lines,system_quantity,"NUMERIC(20,6)",True,0,100,179,0,
+inventory.cycle_count_lines,counted_quantity,"NUMERIC(20,6)",False,0,100,180,0,
+inventory.cycle_count_lines,variance_quantity,"NUMERIC(20,6)",False,0,0,1,0,
+inventory.cycle_count_lines,count_status,VARCHAR(20),True,0,Counted,Counted,0,
+inventory.cycle_count_lines,counted_by_employee_id,BIGINT,False,0,1,6000,0,organization.employees
+inventory.cycle_count_lines,counted_at,TIMESTAMP,False,0,2022-01-02,2026-10-07,0,
+inventory.cycle_count_lines,created_at,TIMESTAMP,True,0,2022-01-02,2026-10-07,0,
+manufacturing.work_centres,work_centre_id,BIGINT,True,0,1,180,0,
+manufacturing.work_centres,work_centre_code,VARCHAR(30),True,0,WOCE-000001,WOCE-000180,0,
+manufacturing.work_centres,work_centre_name,VARCHAR(120),True,0,Assembly Cell 1,Machining Cell 98,0,
+manufacturing.work_centres,plant_id,BIGINT,True,0,1,40,0,organization.plants
+manufacturing.work_centres,work_centre_type,VARCHAR(40),True,0,Assembly,Machining,0,
+manufacturing.work_centres,capacity_uom_id,BIGINT,False,0,1,1,0,master_data.units_of_measure
+manufacturing.work_centres,standard_capacity_per_day,"NUMERIC(14,3)",False,0,400,750,0,
+manufacturing.work_centres,shift_count,SMALLINT,True,0,3,3,0,
+manufacturing.work_centres,is_active,BOOLEAN,True,0,true,true,0,
+manufacturing.work_centres,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+manufacturing.machines,machine_id,BIGINT,True,0,1,900,0,
+manufacturing.machines,machine_code,VARCHAR(40),True,0,MA-000001,MA-000900,0,
+manufacturing.machines,machine_name,VARCHAR(120),True,0,Assembly Station 1,Machining Station 98,0,
+manufacturing.machines,work_centre_id,BIGINT,True,0,1,180,0,manufacturing.work_centres
+manufacturing.machines,manufacturer,VARCHAR(100),False,0,Alpine Robotics,Meridian Automation,0,
+manufacturing.machines,model_number,VARCHAR(80),False,0,MX-100,MX-125,0,
+manufacturing.machines,commissioned_date,DATE,False,0,2021-05-10,2021-05-10,0,
+manufacturing.machines,rated_capacity_per_hour,"NUMERIC(14,3)",False,0,50,74,0,
+manufacturing.machines,capacity_uom_id,BIGINT,False,0,1,1,0,master_data.units_of_measure
+manufacturing.machines,machine_status,VARCHAR(25),True,0,Operational,Operational,0,
+manufacturing.machines,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+manufacturing.production_routings,routing_id,BIGINT,True,0,1,4500,0,
+manufacturing.production_routings,routing_code,VARCHAR(40),True,0,PRRO-000001,PRRO-004500,0,
+manufacturing.production_routings,product_id,BIGINT,True,0,1,1500,0,product.products
+manufacturing.production_routings,revision_id,BIGINT,True,0,1,4000,0,product.product_revisions
+manufacturing.production_routings,plant_id,BIGINT,True,0,1,40,0,organization.plants
+manufacturing.production_routings,routing_version,VARCHAR(20),True,0,R1,R3,0,
+manufacturing.production_routings,effective_from,DATE,True,0,2022-01-01,2024-01-01,0,
+manufacturing.production_routings,effective_to,DATE,False,3000,2023-12-31,2023-12-31,0,
+manufacturing.production_routings,is_default,BOOLEAN,True,0,false,true,0,
+manufacturing.production_routings,routing_status,VARCHAR(20),True,0,Released,Superseded,0,
+manufacturing.production_routings,created_at,TIMESTAMP,True,0,2022-01-01,2024-01-01,0,
+manufacturing.routing_operations,routing_operation_id,BIGINT,True,0,1,27000,0,
+manufacturing.routing_operations,routing_id,BIGINT,True,0,1,4500,0,manufacturing.production_routings
+manufacturing.routing_operations,operation_number,INTEGER,True,0,10,60,0,
+manufacturing.routing_operations,operation_name,VARCHAR(120),True,0,Assemble,Prepare,0,
+manufacturing.routing_operations,work_centre_id,BIGINT,True,0,1,160,0,manufacturing.work_centres
+manufacturing.routing_operations,setup_time_minutes,"NUMERIC(12,2)",True,0,10,18,0,
+manufacturing.routing_operations,run_time_minutes_per_unit,"NUMERIC(12,4)",True,0,1,1.75,0,
+manufacturing.routing_operations,queue_time_minutes,"NUMERIC(12,2)",True,0,5,14,0,
+manufacturing.routing_operations,is_subcontracted,BOOLEAN,True,0,false,false,0,
+manufacturing.routing_operations,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+manufacturing.production_orders,production_order_id,BIGINT,True,0,1,36000,0,
+manufacturing.production_orders,production_order_number,VARCHAR(40),True,0,PROR-000001,PROR-036000,0,
+manufacturing.production_orders,product_id,BIGINT,True,0,1,1500,0,product.products
+manufacturing.production_orders,revision_id,BIGINT,True,0,1,4000,0,product.product_revisions
+manufacturing.production_orders,plant_id,BIGINT,True,0,1,40,0,organization.plants
+manufacturing.production_orders,routing_id,BIGINT,False,0,1,4499,0,manufacturing.production_routings
+manufacturing.production_orders,output_warehouse_id,BIGINT,True,0,1,40,0,inventory.warehouses
+manufacturing.production_orders,planned_quantity,"NUMERIC(16,3)",True,0,40,60,0,
+manufacturing.production_orders,released_quantity,"NUMERIC(16,3)",True,0,40,60,0,
+manufacturing.production_orders,planned_start_at,TIMESTAMP,True,0,2022-01-01 06:00:00,2026-10-06 06:00:00,0,
+manufacturing.production_orders,planned_end_at,TIMESTAMP,True,0,2022-01-01 18:00:00,2026-10-06 18:00:00,0,
+manufacturing.production_orders,actual_start_at,TIMESTAMP,False,0,2022-01-01 06:00:00,2026-10-06 06:00:00,0,
+manufacturing.production_orders,actual_end_at,TIMESTAMP,False,0,2022-01-01 16:00:00,2026-10-06 16:00:00,0,
+manufacturing.production_orders,order_status,VARCHAR(25),True,0,Completed,Completed,0,
+manufacturing.production_orders,priority,SMALLINT,True,0,1,2,0,
+manufacturing.production_orders,created_by_employee_id,BIGINT,False,0,1,6000,0,organization.employees
+manufacturing.production_orders,created_at,TIMESTAMP,True,0,2022-01-01,2026-10-06,0,
+manufacturing.production_order_operations,production_order_operation_id,BIGINT,True,0,1,144000,0,
+manufacturing.production_order_operations,production_order_id,BIGINT,True,0,1,36000,0,manufacturing.production_orders
+manufacturing.production_order_operations,routing_operation_id,BIGINT,False,0,1,26992,0,manufacturing.routing_operations
+manufacturing.production_order_operations,operation_number,INTEGER,True,0,10,40,0,
+manufacturing.production_order_operations,work_centre_id,BIGINT,True,0,1,160,0,manufacturing.work_centres
+manufacturing.production_order_operations,machine_id,BIGINT,False,0,4,875,0,manufacturing.machines
+manufacturing.production_order_operations,assigned_employee_id,BIGINT,False,0,1,5600,0,organization.employees
+manufacturing.production_order_operations,planned_start_at,TIMESTAMP,False,0,2022-01-01 06:00:00,2026-10-06 12:00:00,0,
+manufacturing.production_order_operations,planned_end_at,TIMESTAMP,False,0,2022-01-01 08:00:00,2026-10-06 14:00:00,0,
+manufacturing.production_order_operations,actual_start_at,TIMESTAMP,False,0,2022-01-01 06:00:00,2026-10-06 12:00:00,0,
+manufacturing.production_order_operations,actual_end_at,TIMESTAMP,False,0,2022-01-01 08:00:00,2026-10-06 14:00:00,0,
+manufacturing.production_order_operations,setup_minutes_actual,"NUMERIC(12,2)",True,0,10,17,0,
+manufacturing.production_order_operations,run_minutes_actual,"NUMERIC(14,2)",True,0,85,99,0,
+manufacturing.production_order_operations,operation_status,VARCHAR(25),True,0,Completed,Completed,0,
+manufacturing.material_consumption,material_consumption_id,BIGINT,True,0,1,240000,0,
+manufacturing.material_consumption,production_order_id,BIGINT,True,0,1,36000,0,manufacturing.production_orders
+manufacturing.material_consumption,production_order_operation_id,BIGINT,False,0,1,144000,0,manufacturing.production_order_operations
+manufacturing.material_consumption,component_product_id,BIGINT,True,0,1501,2500,0,product.products
+manufacturing.material_consumption,warehouse_id,BIGINT,True,0,1,40,0,inventory.warehouses
+manufacturing.material_consumption,lot_id,BIGINT,False,0,1501,2500,0,inventory.inventory_lots
+manufacturing.material_consumption,inventory_transaction_id,BIGINT,False,0,1,240000,0,inventory.inventory_transactions
+manufacturing.material_consumption,consumption_timestamp,TIMESTAMP,True,0,2022-01-01 06:00:00,2026-10-06 12:00:00,0,
+manufacturing.material_consumption,quantity_consumed,"NUMERIC(16,3)",True,0,40,180,0,
+manufacturing.material_consumption,uom_id,BIGINT,True,0,1,1,0,master_data.units_of_measure
+manufacturing.material_consumption,unit_cost,"NUMERIC(18,6)",False,0,20,199,0,
+manufacturing.material_consumption,currency_id,BIGINT,False,0,15,15,0,master_data.currencies
+manufacturing.material_consumption,consumption_type,VARCHAR(25),True,0,Component issue,Component issue,0,
+manufacturing.material_consumption,created_at,TIMESTAMP,True,0,2022-01-01 06:00:00,2026-10-06 12:00:00,0,
+manufacturing.production_outputs,production_output_id,BIGINT,True,0,1,90000,0,
+manufacturing.production_outputs,production_order_id,BIGINT,True,0,1,36000,0,manufacturing.production_orders
+manufacturing.production_outputs,production_order_operation_id,BIGINT,False,0,4,144000,0,manufacturing.production_order_operations
+manufacturing.production_outputs,product_id,BIGINT,True,0,1,1500,0,product.products
+manufacturing.production_outputs,warehouse_id,BIGINT,True,0,1,40,0,inventory.warehouses
+manufacturing.production_outputs,lot_id,BIGINT,False,0,1,1500,0,inventory.inventory_lots
+manufacturing.production_outputs,inventory_transaction_id,BIGINT,False,0,240001,330000,0,inventory.inventory_transactions
+manufacturing.production_outputs,reported_at,TIMESTAMP,True,0,2022-01-01 14:00:00,2026-10-06 14:00:00,0,
+manufacturing.production_outputs,good_quantity,"NUMERIC(16,3)",True,0,19,20,0,
+manufacturing.production_outputs,rejected_quantity,"NUMERIC(16,3)",True,0,0,1,0,
+manufacturing.production_outputs,byproduct_quantity,"NUMERIC(16,3)",True,0,0,0,0,
+manufacturing.production_outputs,uom_id,BIGINT,True,0,1,1,0,master_data.units_of_measure
+manufacturing.production_outputs,output_type,VARCHAR(25),True,0,Finished good,Finished good,0,
+manufacturing.production_outputs,created_at,TIMESTAMP,True,0,2022-01-01 14:00:00,2026-10-06 14:00:00,0,
+manufacturing.downtime_events,downtime_event_id,BIGINT,True,0,1,42000,0,
+manufacturing.downtime_events,machine_id,BIGINT,False,0,4,875,0,manufacturing.machines
+manufacturing.downtime_events,work_centre_id,BIGINT,True,0,1,160,0,manufacturing.work_centres
+manufacturing.downtime_events,production_order_id,BIGINT,False,0,1,36000,0,manufacturing.production_orders
+manufacturing.downtime_events,production_order_operation_id,BIGINT,False,0,4,143997,0,manufacturing.production_order_operations
+manufacturing.downtime_events,downtime_start_at,TIMESTAMP,True,0,2022-01-01 06:20:00,2026-10-06 12:20:00,0,
+manufacturing.downtime_events,downtime_end_at,TIMESTAMP,False,0,2022-01-01 06:26:00,2026-10-06 12:29:00,0,
+manufacturing.downtime_events,downtime_category,VARCHAR(30),True,0,Changeover,Tooling,0,
+manufacturing.downtime_events,reason_code,VARCHAR(40),False,0,PM,TOOL,0,
+manufacturing.downtime_events,downtime_minutes,"NUMERIC(14,2)",False,0,5,14,0,
+manufacturing.downtime_events,is_planned,BOOLEAN,True,0,false,true,0,
+manufacturing.downtime_events,comments,TEXT,False,42000,,,0,
+manufacturing.downtime_events,reported_by_employee_id,BIGINT,False,0,1,6000,0,organization.employees
+manufacturing.downtime_events,created_at,TIMESTAMP,True,0,2022-01-01 08:00:00,2026-10-06 14:00:00,0,
+manufacturing.quality_inspections,quality_inspection_id,BIGINT,True,0,1,75000,0,
+manufacturing.quality_inspections,production_order_id,BIGINT,True,0,1,36000,0,manufacturing.production_orders
+manufacturing.quality_inspections,production_order_operation_id,BIGINT,False,0,4,144000,0,manufacturing.production_order_operations
+manufacturing.quality_inspections,product_id,BIGINT,True,0,1,1500,0,product.products
+manufacturing.quality_inspections,lot_id,BIGINT,False,0,1,1500,0,inventory.inventory_lots
+manufacturing.quality_inspections,inspector_employee_id,BIGINT,False,0,1,6000,0,organization.employees
+manufacturing.quality_inspections,inspection_timestamp,TIMESTAMP,True,0,2022-01-01 14:00:00,2026-10-06 14:00:00,0,
+manufacturing.quality_inspections,inspection_stage,VARCHAR(25),True,0,Final,Final,0,
+manufacturing.quality_inspections,sample_size,"NUMERIC(14,3)",True,0,10,10,0,
+manufacturing.quality_inspections,accepted_quantity,"NUMERIC(14,3)",True,0,9,10,0,
+manufacturing.quality_inspections,rejected_quantity,"NUMERIC(14,3)",True,0,0,1,0,
+manufacturing.quality_inspections,defect_count,INTEGER,True,0,0,1,0,
+manufacturing.quality_inspections,inspection_result,VARCHAR(20),True,0,Fail,Pass,0,
+manufacturing.quality_inspections,defect_code,VARCHAR(40),False,60000,DIM,DIM,0,
+manufacturing.quality_inspections,remarks,TEXT,False,75000,,,0,
+manufacturing.quality_inspections,created_at,TIMESTAMP,True,0,2022-01-01 14:00:00,2026-10-06 14:00:00,0,
+manufacturing.scrap_rework,scrap_rework_id,BIGINT,True,0,1,18000,0,
+manufacturing.scrap_rework,production_order_id,BIGINT,True,0,5,36000,0,manufacturing.production_orders
+manufacturing.scrap_rework,production_order_operation_id,BIGINT,False,0,20,144000,0,manufacturing.production_order_operations
+manufacturing.scrap_rework,product_id,BIGINT,True,0,5,1500,0,product.products
+manufacturing.scrap_rework,lot_id,BIGINT,False,0,5,1500,0,inventory.inventory_lots
+manufacturing.scrap_rework,recorded_at,TIMESTAMP,True,0,2022-01-01 14:00:00,2026-10-02 14:00:00,0,
+manufacturing.scrap_rework,quantity,"NUMERIC(16,3)",True,0,1,1,0,
+manufacturing.scrap_rework,uom_id,BIGINT,True,0,1,1,0,master_data.units_of_measure
+manufacturing.scrap_rework,disposition_type,VARCHAR(20),True,0,Rework,Scrap,0,
+manufacturing.scrap_rework,reason_code,VARCHAR(40),True,0,DIM,DIM,0,
+manufacturing.scrap_rework,estimated_cost,"NUMERIC(18,2)",False,0,5,24,0,
+manufacturing.scrap_rework,currency_id,BIGINT,False,0,15,15,0,master_data.currencies
+manufacturing.scrap_rework,approved_by_employee_id,BIGINT,False,0,1,6000,0,organization.employees
+manufacturing.scrap_rework,comments,TEXT,False,18000,,,0,
+manufacturing.scrap_rework,created_at,TIMESTAMP,True,0,2022-01-01 14:00:00,2026-10-02 14:00:00,0,
+quality.inspection_plans,inspection_plan_id,BIGINT,True,0,1,1200,0,
+quality.inspection_plans,inspection_plan_code,VARCHAR(40),True,0,PLAN-000001,PLAN-001200,0,
+quality.inspection_plans,plan_name,VARCHAR(150),True,0,Actuator assembly 10 release inspection,Valve assembly 993 release inspection,0,
+quality.inspection_plans,product_id,BIGINT,False,0,1,1200,0,product.products
+quality.inspection_plans,product_category_id,BIGINT,False,0,1,40,0,product.product_categories
+quality.inspection_plans,supplier_id,BIGINT,False,1200,,,0,supplier.suppliers
+quality.inspection_plans,plant_id,BIGINT,False,1200,,,0,organization.plants
+quality.inspection_plans,inspection_stage,VARCHAR(25),True,0,Final,Final,0,
+quality.inspection_plans,sampling_method,VARCHAR(30),True,0,Risk-based sample,Risk-based sample,0,
+quality.inspection_plans,aql_level,"NUMERIC(5,2)",False,0,1.5,1.5,0,
+quality.inspection_plans,effective_from,DATE,True,0,2022-01-01,2022-01-01,0,
+quality.inspection_plans,effective_to,DATE,False,1200,,,0,
+quality.inspection_plans,plan_status,VARCHAR(20),True,0,Active,Active,0,
+quality.inspection_plans,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+quality.inspection_characteristics,inspection_characteristic_id,BIGINT,True,0,1,12000,0,
+quality.inspection_characteristics,inspection_plan_id,BIGINT,True,0,1,1200,0,quality.inspection_plans
+quality.inspection_characteristics,characteristic_code,VARCHAR(40),True,0,QC-000001,QC-012000,0,
+quality.inspection_characteristics,characteristic_name,VARCHAR(150),True,0,Bore,Width,0,
+quality.inspection_characteristics,measurement_type,VARCHAR(20),True,0,Variable,Variable,0,
+quality.inspection_characteristics,uom_id,BIGINT,False,0,23,23,0,master_data.units_of_measure
+quality.inspection_characteristics,lower_spec_limit,"NUMERIC(18,6)",False,0,9.5,18.5,0,
+quality.inspection_characteristics,target_value,"NUMERIC(18,6)",False,0,10,19,0,
+quality.inspection_characteristics,upper_spec_limit,"NUMERIC(18,6)",False,0,10.5,19.5,0,
+quality.inspection_characteristics,attribute_pass_criteria,TEXT,False,12000,,,0,
+quality.inspection_characteristics,is_critical,BOOLEAN,True,0,false,true,0,
+quality.inspection_characteristics,sequence_number,INTEGER,True,0,1,10,0,
+quality.inspection_characteristics,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+quality.inspection_lots,inspection_lot_id,BIGINT,True,0,1,65000,0,
+quality.inspection_lots,inspection_lot_number,VARCHAR(45),True,0,INLO-000001,INLO-065000,0,
+quality.inspection_lots,inspection_plan_id,BIGINT,True,0,1,1200,0,quality.inspection_plans
+quality.inspection_lots,source_type,VARCHAR(25),True,0,Production output,Production output,0,
+quality.inspection_lots,source_document_id,BIGINT,True,0,1,35700,0,
+quality.inspection_lots,source_line_id,BIGINT,False,0,1,81200,0,
+quality.inspection_lots,product_id,BIGINT,True,0,1,1200,0,product.products
+quality.inspection_lots,supplier_id,BIGINT,False,65000,,,0,supplier.suppliers
+quality.inspection_lots,plant_id,BIGINT,True,0,1,40,0,organization.plants
+quality.inspection_lots,lot_id,BIGINT,False,0,1,1200,0,inventory.inventory_lots
+quality.inspection_lots,quantity_to_inspect,"NUMERIC(16,3)",True,0,6,6,0,
+quality.inspection_lots,uom_id,BIGINT,True,0,1,1,0,master_data.units_of_measure
+quality.inspection_lots,created_at,TIMESTAMP,True,0,2022-01-01 14:00:00,2026-10-06 14:00:00,0,
+quality.inspection_lots,inspection_lot_status,VARCHAR(25),True,0,Closed,Closed,0,
+quality.inspection_results,inspection_result_id,BIGINT,True,0,1,390000,0,
+quality.inspection_results,inspection_lot_id,BIGINT,True,0,1,65000,0,quality.inspection_lots
+quality.inspection_results,inspection_characteristic_id,BIGINT,True,0,1,11996,0,quality.inspection_characteristics
+quality.inspection_results,sample_number,INTEGER,True,0,1,1,0,
+quality.inspection_results,measured_value,"NUMERIC(18,6)",False,0,10.79,16.21,0,
+quality.inspection_results,attribute_result,VARCHAR(20),False,390000,,,0,
+quality.inspection_results,is_within_spec,BOOLEAN,False,0,false,true,0,
+quality.inspection_results,defect_code,VARCHAR(40),False,362000,DIM-HIGH,DIM-HIGH,0,
+quality.inspection_results,inspected_by_employee_id,BIGINT,False,0,1,6000,0,organization.employees
+quality.inspection_results,inspected_at,TIMESTAMP,True,0,2022-01-01 14:00:00,2026-10-06 14:00:00,0,
+quality.inspection_results,remarks,TEXT,False,390000,,,0,
+quality.quality_nonconformances,nonconformance_id,BIGINT,True,0,1,28000,0,
+quality.quality_nonconformances,nonconformance_number,VARCHAR(45),True,0,QUNO-000001,QUNO-028000,0,
+quality.quality_nonconformances,inspection_lot_id,BIGINT,False,0,1,28000,0,quality.inspection_lots
+quality.quality_nonconformances,inspection_result_id,BIGINT,False,0,1,167995,0,quality.inspection_results
+quality.quality_nonconformances,production_order_id,BIGINT,False,0,1,34900,0,manufacturing.production_orders
+quality.quality_nonconformances,product_id,BIGINT,True,0,1,1200,0,product.products
+quality.quality_nonconformances,supplier_id,BIGINT,False,28000,,,0,supplier.suppliers
+quality.quality_nonconformances,plant_id,BIGINT,False,0,1,40,0,organization.plants
+quality.quality_nonconformances,lot_id,BIGINT,False,0,1,1200,0,inventory.inventory_lots
+quality.quality_nonconformances,nonconformance_source,VARCHAR(25),True,0,Final inspection,Final inspection,0,
+quality.quality_nonconformances,severity,VARCHAR(15),True,0,Major,Minor,0,
+quality.quality_nonconformances,detected_at,TIMESTAMP,True,0,2022-01-01 14:00:00,2026-10-06 14:00:00,0,
+quality.quality_nonconformances,quantity_affected,"NUMERIC(16,3)",False,0,1,2,0,
+quality.quality_nonconformances,uom_id,BIGINT,False,0,1,1,0,master_data.units_of_measure
+quality.quality_nonconformances,description,TEXT,True,0,Dimension above upper specification limit,Dimension above upper specification limit,0,
+quality.quality_nonconformances,nonconformance_status,VARCHAR(25),True,0,Dispositioned,Dispositioned,0,
+quality.quality_nonconformances,created_at,TIMESTAMP,True,0,2022-01-01 14:00:00,2026-10-06 14:00:00,0,
+quality.quality_dispositions,quality_disposition_id,BIGINT,True,0,1,30000,0,
+quality.quality_dispositions,nonconformance_id,BIGINT,True,0,1,28000,0,quality.quality_nonconformances
+quality.quality_dispositions,disposition_date,TIMESTAMP,True,0,2022-01-02,2026-10-07,0,
+quality.quality_dispositions,disposition_type,VARCHAR(25),True,0,Rework,Use as is,0,
+quality.quality_dispositions,disposition_quantity,"NUMERIC(16,3)",True,0,1,1,0,
+quality.quality_dispositions,uom_id,BIGINT,True,0,1,1,0,master_data.units_of_measure
+quality.quality_dispositions,approved_by_employee_id,BIGINT,False,0,1,6000,0,organization.employees
+quality.quality_dispositions,estimated_cost,"NUMERIC(18,2)",False,0,5,15,0,
+quality.quality_dispositions,currency_id,BIGINT,False,0,15,15,0,master_data.currencies
+quality.quality_dispositions,comments,TEXT,False,30000,,,0,
+quality.quality_dispositions,created_at,TIMESTAMP,True,0,2022-01-02,2026-10-07,0,
+quality.corrective_actions,corrective_action_id,BIGINT,True,0,1,18000,0,
+quality.corrective_actions,action_number,VARCHAR(45),True,0,COAC-000001,COAC-018000,0,
+quality.corrective_actions,nonconformance_id,BIGINT,False,0,1,18000,0,quality.quality_nonconformances
+quality.corrective_actions,action_type,VARCHAR(20),True,0,Corrective,Corrective,0,
+quality.corrective_actions,problem_statement,TEXT,True,0,Dimension exceeds control limit,Dimension exceeds control limit,0,
+quality.corrective_actions,root_cause_category,VARCHAR(40),False,0,Calibration,Tool wear,0,
+quality.corrective_actions,root_cause_detail,TEXT,False,0,Fixture misaligned,Tool insert worn,0,
+quality.corrective_actions,action_owner_employee_id,BIGINT,False,0,1,6000,0,organization.employees
+quality.corrective_actions,opened_at,TIMESTAMP,True,0,2022-01-01 14:00:00,2026-10-06 14:00:00,0,
+quality.corrective_actions,due_at,TIMESTAMP,True,0,2022-01-22,2026-10-27,0,
+quality.corrective_actions,completed_at,TIMESTAMP,False,0,2022-01-13,2026-10-18,0,
+quality.corrective_actions,effectiveness_due_at,TIMESTAMP,False,0,2022-02-05,2026-11-10,0,
+quality.corrective_actions,effectiveness_result,VARCHAR(20),False,0,Effective,Effective,0,
+quality.corrective_actions,action_status,VARCHAR(25),True,0,Closed,Closed,0,
+quality.corrective_actions,created_at,TIMESTAMP,True,0,2022-01-01 14:00:00,2026-10-06 14:00:00,0,
+quality.customer_complaints,customer_complaint_id,BIGINT,True,0,1,22000,0,
+quality.customer_complaints,complaint_number,VARCHAR(45),True,0,CUCO-000001,CUCO-022000,0,
+quality.customer_complaints,customer_id,BIGINT,True,0,1,18000,0,sales.customers
+quality.customer_complaints,dealer_id,BIGINT,False,15600,1,3200,0,sales.dealers
+quality.customer_complaints,product_id,BIGINT,True,0,1,1500,0,product.products
+quality.customer_complaints,product_serial_number,VARCHAR(80),False,22000,,,0,
+quality.customer_complaints,lot_id,BIGINT,False,0,1,1500,0,inventory.inventory_lots
+quality.customer_complaints,sales_order_id,BIGINT,False,0,1,22000,0,sales.sales_orders
+quality.customer_complaints,reported_at,TIMESTAMP,True,0,2022-01-28,2026-11-02,0,
+quality.customer_complaints,failure_date,DATE,False,0,2022-01-25,2026-10-30,0,
+quality.customer_complaints,complaint_category,VARCHAR(40),True,0,Finish,Transit damage,0,
+quality.customer_complaints,severity,VARCHAR(15),True,0,Major,Minor,0,
+quality.customer_complaints,description,TEXT,True,0,Field fit outside tolerance,Surface finish below specification,0,
+quality.customer_complaints,warranty_claim,BOOLEAN,True,0,false,true,0,
+quality.customer_complaints,complaint_status,VARCHAR(25),True,0,Resolved,Resolved,0,
+quality.customer_complaints,resolved_at,TIMESTAMP,False,0,2022-02-05,2026-11-10,0,
+quality.customer_complaints,created_at,TIMESTAMP,True,0,2022-01-28,2026-11-02,0,
+quality.complaint_resolutions,complaint_resolution_id,BIGINT,True,0,1,24000,0,
+quality.complaint_resolutions,customer_complaint_id,BIGINT,True,0,1,22000,0,quality.customer_complaints
+quality.complaint_resolutions,resolution_date,TIMESTAMP,True,0,2022-02-05,2026-11-10,0,
+quality.complaint_resolutions,resolution_type,VARCHAR(30),True,0,Field service,Follow-up,0,
+quality.complaint_resolutions,resolution_cost,"NUMERIC(18,2)",False,0,20,79,0,
+quality.complaint_resolutions,currency_id,BIGINT,False,0,15,15,0,master_data.currencies
+quality.complaint_resolutions,responsible_employee_id,BIGINT,False,0,1,6000,0,organization.employees
+quality.complaint_resolutions,customer_satisfaction_score,"NUMERIC(4,2)",False,0,3,5,0,
+quality.complaint_resolutions,resolution_notes,TEXT,False,24000,,,0,
+quality.complaint_resolutions,created_at,TIMESTAMP,True,0,2022-02-05,2026-11-10,0,
+quality.quality_audits,quality_audit_id,BIGINT,True,0,1,4800,0,
+quality.quality_audits,audit_number,VARCHAR(45),True,0,QUAU-000001,QUAU-004800,0,
+quality.quality_audits,audit_type,VARCHAR(25),True,0,Process,Supplier,0,
+quality.quality_audits,plant_id,BIGINT,False,0,1,40,0,organization.plants
+quality.quality_audits,supplier_id,BIGINT,False,2400,1,1199,0,supplier.suppliers
+quality.quality_audits,audit_lead_employee_id,BIGINT,False,0,1,4800,0,organization.employees
+quality.quality_audits,planned_start_date,DATE,True,0,2022-01-01,2026-10-06,0,
+quality.quality_audits,actual_start_date,DATE,False,0,2022-01-01,2026-10-06,0,
+quality.quality_audits,actual_end_date,DATE,False,0,2022-01-03,2026-10-08,0,
+quality.quality_audits,audit_score,"NUMERIC(5,2)",False,0,70,99,0,
+quality.quality_audits,findings_count,INTEGER,True,0,2,3,0,
+quality.quality_audits,major_findings_count,INTEGER,True,0,0,1,0,
+quality.quality_audits,audit_status,VARCHAR(20),True,0,Closed,Closed,0,
+quality.quality_audits,created_at,TIMESTAMP,True,0,2022-01-01,2026-10-06,0,
+quality.quality_audit_findings,audit_finding_id,BIGINT,True,0,1,14000,0,
+quality.quality_audit_findings,quality_audit_id,BIGINT,True,0,1,4800,0,quality.quality_audits
+quality.quality_audit_findings,finding_number,VARCHAR(30),True,0,FIND-000001,FIND-014000,0,
+quality.quality_audit_findings,finding_category,VARCHAR(35),True,0,Calibration,Process control,0,
+quality.quality_audit_findings,severity,VARCHAR(15),True,0,Major,Minor,0,
+quality.quality_audit_findings,finding_description,TEXT,True,0,Gauge verification overdue,Record incomplete,0,
+quality.quality_audit_findings,corrective_action_id,BIGINT,False,14000,,,0,quality.corrective_actions
+quality.quality_audit_findings,due_date,DATE,False,0,2022-02-02,2026-11-07,0,
+quality.quality_audit_findings,finding_status,VARCHAR(20),True,0,Closed,Closed,0,
+quality.quality_audit_findings,created_at,TIMESTAMP,True,0,2022-01-03,2026-10-08,0,
+sales.customers,customer_id,BIGINT,True,0,1,18000,0,
+sales.customers,customer_code,VARCHAR(40),True,0,CU-000001,CU-018000,0,
+sales.customers,customer_name,VARCHAR(180),True,0,Alpine Components 10038 Distribution,Vantage Motion 9976 Distribution,0,
+sales.customers,customer_type,VARCHAR(25),True,0,Distributor,Service partner,0,
+sales.customers,country_id,BIGINT,True,0,1,30,0,master_data.countries
+sales.customers,billing_city,VARCHAR(100),False,0,Alexandria,Wroclaw,0,
+sales.customers,billing_postal_code,VARCHAR(20),False,18000,,,0,
+sales.customers,default_currency_id,BIGINT,True,0,15,15,0,master_data.currencies
+sales.customers,credit_limit,"NUMERIC(18,2)",False,0,100000,590000,0,
+sales.customers,payment_terms_days,SMALLINT,True,0,30,30,0,
+sales.customers,customer_status,VARCHAR(20),True,0,Active,Active,0,
+sales.customers,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+sales.customer_sites,customer_site_id,BIGINT,True,0,1,36000,0,
+sales.customer_sites,customer_id,BIGINT,True,0,1,18000,0,sales.customers
+sales.customer_sites,site_code,VARCHAR(40),True,0,CUSI-000001,CUSI-036000,0,
+sales.customer_sites,site_name,VARCHAR(150),True,0,Alexandria Depot 10017,Wroclaw Depot 9979,0,
+sales.customer_sites,site_type,VARCHAR(20),True,0,Head office,Ship-to,0,
+sales.customer_sites,address_line_1,VARCHAR(200),True,0,10 Commerce Road,99 Commerce Road,0,
+sales.customer_sites,address_line_2,VARCHAR(200),False,36000,,,0,
+sales.customer_sites,city,VARCHAR(100),True,0,Alexandria,Wroclaw,0,
+sales.customer_sites,state_region,VARCHAR(100),False,36000,,,0,
+sales.customer_sites,postal_code,VARCHAR(20),False,36000,,,0,
+sales.customer_sites,country_id,BIGINT,True,0,1,30,0,master_data.countries
+sales.customer_sites,is_default,BOOLEAN,True,0,false,true,0,
+sales.customer_sites,is_active,BOOLEAN,True,0,true,true,0,
+sales.customer_sites,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+sales.customer_contacts,customer_contact_id,BIGINT,True,0,1,54000,0,
+sales.customer_contacts,customer_id,BIGINT,True,0,1,18000,0,sales.customers
+sales.customer_contacts,customer_site_id,BIGINT,False,0,1,36000,0,sales.customer_sites
+sales.customer_contacts,first_name,VARCHAR(80),True,0,Amina,Sara,0,
+sales.customer_contacts,last_name,VARCHAR(80),False,0,Liu,Weber,0,
+sales.customer_contacts,job_title,VARCHAR(100),False,0,Account Manager,Site Manager,0,
+sales.customer_contacts,email,VARCHAR(180),False,0,contact.10000@customer.example,contact.9@customer.example,0,
+sales.customer_contacts,phone,VARCHAR(40),False,54000,,,0,
+sales.customer_contacts,contact_role,VARCHAR(30),True,0,Billing,Operations,0,
+sales.customer_contacts,is_primary,BOOLEAN,True,0,false,true,0,
+sales.customer_contacts,is_active,BOOLEAN,True,0,true,true,0,
+sales.customer_contacts,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+sales.dealers,dealer_id,BIGINT,True,0,1,3200,0,
+sales.dealers,dealer_code,VARCHAR(40),True,0,DE-000001,DE-003200,0,
+sales.dealers,dealer_name,VARCHAR(180),True,0,Alpine Components 1038 Distribution Dealer,Vantage Motion 976 Distribution Dealer,0,
+sales.dealers,parent_dealer_id,BIGINT,False,0,1,3200,0,sales.dealers
+sales.dealers,customer_id,BIGINT,False,0,1,3200,0,sales.customers
+sales.dealers,country_id,BIGINT,True,0,1,30,0,master_data.countries
+sales.dealers,territory_code,VARCHAR(40),False,0,T-1,T-9,0,
+sales.dealers,dealer_tier,VARCHAR(20),False,0,Gold,Standard,0,
+sales.dealers,appointment_date,DATE,False,0,2022-01-01,2022-01-01,0,
+sales.dealers,dealer_status,VARCHAR(20),True,0,Active,Active,0,
+sales.dealers,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+sales.sales_representatives,sales_representative_id,BIGINT,True,0,1,1800,0,
+sales.sales_representatives,employee_id,BIGINT,False,0,1,1800,0,organization.employees
+sales.sales_representatives,representative_code,VARCHAR(40),True,0,SARE-000001,SARE-001800,0,
+sales.sales_representatives,representative_name,VARCHAR(150),True,0,Amelia Brown,Yuki Wong,0,
+sales.sales_representatives,manager_representative_id,BIGINT,False,30,1,30,0,sales.sales_representatives
+sales.sales_representatives,territory_code,VARCHAR(40),False,0,T-1,T-9,0,
+sales.sales_representatives,commission_plan_code,VARCHAR(40),False,0,STD,STD,0,
+sales.sales_representatives,is_active,BOOLEAN,True,0,true,true,0,
+sales.sales_representatives,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+sales.sales_quotations,quotation_id,BIGINT,True,0,1,24000,0,
+sales.sales_quotations,quotation_number,VARCHAR(45),True,0,SAQU-000001,SAQU-024000,0,
+sales.sales_quotations,customer_id,BIGINT,True,0,1,18000,0,sales.customers
+sales.sales_quotations,customer_site_id,BIGINT,False,0,18001,36000,0,sales.customer_sites
+sales.sales_quotations,dealer_id,BIGINT,False,17600,1,3200,0,sales.dealers
+sales.sales_quotations,sales_representative_id,BIGINT,False,0,1,1800,0,sales.sales_representatives
+sales.sales_quotations,legal_entity_id,BIGINT,True,0,1,12,0,organization.legal_entities
+sales.sales_quotations,quotation_date,DATE,True,0,2022-01-01,2026-10-06,0,
+sales.sales_quotations,valid_until_date,DATE,True,0,2022-01-31,2026-11-05,0,
+sales.sales_quotations,currency_id,BIGINT,True,0,15,15,0,master_data.currencies
+sales.sales_quotations,exchange_rate,"NUMERIC(18,8)",True,0,1,1,0,
+sales.sales_quotations,quotation_status,VARCHAR(20),True,0,Converted,Converted,0,
+sales.sales_quotations,subtotal_amount,"NUMERIC(18,2)",True,0,14740,55100,0,
+sales.sales_quotations,discount_amount,"NUMERIC(18,2)",True,0,0,0,0,
+sales.sales_quotations,tax_amount,"NUMERIC(18,2)",True,0,737,2755,0,
+sales.sales_quotations,total_amount,"NUMERIC(18,2)",True,0,15477,57855,0,
+sales.sales_quotations,created_at,TIMESTAMP,True,0,2022-01-01,2026-10-06,0,
+sales.sales_quotation_lines,quotation_line_id,BIGINT,True,0,1,96000,0,
+sales.sales_quotation_lines,quotation_id,BIGINT,True,0,1,24000,0,sales.sales_quotations
+sales.sales_quotation_lines,line_number,INTEGER,True,0,1,4,0,
+sales.sales_quotation_lines,product_id,BIGINT,True,0,1,1500,0,product.products
+sales.sales_quotation_lines,quoted_quantity,"NUMERIC(16,3)",True,0,20,52,0,
+sales.sales_quotation_lines,uom_id,BIGINT,True,0,1,1,0,master_data.units_of_measure
+sales.sales_quotation_lines,unit_price,"NUMERIC(18,4)",True,0,100,400,0,
+sales.sales_quotation_lines,discount_percent,"NUMERIC(7,4)",True,0,0,0,0,
+sales.sales_quotation_lines,tax_percent,"NUMERIC(7,4)",True,0,5,5,0,
+sales.sales_quotation_lines,line_total,"NUMERIC(18,2)",True,0,2000,20800,0,
+sales.sales_quotation_lines,requested_delivery_date,DATE,False,0,2022-01-11,2026-10-16,0,
+sales.sales_orders,sales_order_id,BIGINT,True,0,1,48000,0,
+sales.sales_orders,sales_order_number,VARCHAR(45),True,0,SAOR-000001,SAOR-048000,0,
+sales.sales_orders,customer_id,BIGINT,True,0,1,18000,0,sales.customers
+sales.sales_orders,customer_site_id,BIGINT,False,0,18001,36000,0,sales.customer_sites
+sales.sales_orders,dealer_id,BIGINT,False,38400,1,3200,0,sales.dealers
+sales.sales_orders,quotation_id,BIGINT,False,24000,1,24000,0,sales.sales_quotations
+sales.sales_orders,sales_representative_id,BIGINT,False,0,1,1800,0,sales.sales_representatives
+sales.sales_orders,legal_entity_id,BIGINT,True,0,1,12,0,organization.legal_entities
+sales.sales_orders,order_date,DATE,True,0,2022-01-06,2026-10-11,0,
+sales.sales_orders,requested_delivery_date,DATE,False,0,2022-01-11,2026-10-16,0,
+sales.sales_orders,promised_delivery_date,DATE,False,0,2022-01-13,2026-10-18,0,
+sales.sales_orders,currency_id,BIGINT,True,0,15,15,0,master_data.currencies
+sales.sales_orders,exchange_rate,"NUMERIC(18,8)",True,0,1,1,0,
+sales.sales_orders,order_status,VARCHAR(25),True,0,Shipped,Shipped,0,
+sales.sales_orders,subtotal_amount,"NUMERIC(18,2)",True,0,10060,55100,0,
+sales.sales_orders,discount_amount,"NUMERIC(18,2)",True,0,0,0,0,
+sales.sales_orders,tax_amount,"NUMERIC(18,2)",True,0,503,2755,0,
+sales.sales_orders,freight_amount,"NUMERIC(18,2)",True,0,0,0,0,
+sales.sales_orders,total_amount,"NUMERIC(18,2)",True,0,10563,57855,0,
+sales.sales_orders,created_at,TIMESTAMP,True,0,2022-01-06,2026-10-11,0,
+sales.sales_order_lines,sales_order_line_id,BIGINT,True,0,1,180000,0,
+sales.sales_order_lines,sales_order_id,BIGINT,True,0,1,48000,0,sales.sales_orders
+sales.sales_order_lines,line_number,INTEGER,True,0,1,4,0,
+sales.sales_order_lines,product_id,BIGINT,True,0,1,1500,0,product.products
+sales.sales_order_lines,product_revision_id,BIGINT,False,0,1,4000,0,product.product_revisions
+sales.sales_order_lines,ordered_quantity,"NUMERIC(16,3)",True,0,20,52,0,
+sales.sales_order_lines,uom_id,BIGINT,True,0,1,1,0,master_data.units_of_measure
+sales.sales_order_lines,unit_price,"NUMERIC(18,4)",True,0,100,400,0,
+sales.sales_order_lines,discount_percent,"NUMERIC(7,4)",True,0,0,0,0,
+sales.sales_order_lines,tax_percent,"NUMERIC(7,4)",True,0,5,5,0,
+sales.sales_order_lines,line_total,"NUMERIC(18,2)",True,0,2000,20800,0,
+sales.sales_order_lines,requested_delivery_date,DATE,False,0,2022-01-11,2026-10-16,0,
+sales.sales_order_lines,promised_delivery_date,DATE,False,0,2022-01-13,2026-10-18,0,
+sales.sales_order_lines,line_status,VARCHAR(25),True,0,Shipped,Shipped,0,
+sales.shipments,shipment_id,BIGINT,True,0,1,52000,0,
+sales.shipments,shipment_number,VARCHAR(45),True,0,SH-000001,SH-052000,0,
+sales.shipments,sales_order_id,BIGINT,True,0,1,48000,0,sales.sales_orders
+sales.shipments,customer_id,BIGINT,True,0,1,18000,0,sales.customers
+sales.shipments,customer_site_id,BIGINT,False,0,18001,36000,0,sales.customer_sites
+sales.shipments,warehouse_id,BIGINT,True,0,1,12,0,inventory.warehouses
+sales.shipments,legal_entity_id,BIGINT,True,0,1,12,0,organization.legal_entities
+sales.shipments,shipment_date,DATE,True,0,2022-01-09,2026-10-15,0,
+sales.shipments,expected_delivery_date,DATE,False,0,2022-01-13,2026-10-18,0,
+sales.shipments,actual_delivery_date,DATE,False,0,2022-01-12,2026-10-18,0,
+sales.shipments,carrier_name,VARCHAR(120),False,0,Atlas Express,Meridian Freight,0,
+sales.shipments,tracking_number,VARCHAR(100),False,0,TRACK-000001,TRACK-052000,0,
+sales.shipments,shipment_status,VARCHAR(25),True,0,Delivered,Delivered,0,
+sales.shipments,freight_cost,"NUMERIC(18,2)",False,0,30,169,0,
+sales.shipments,freight_currency_id,BIGINT,False,0,15,15,0,master_data.currencies
+sales.shipments,created_at,TIMESTAMP,True,0,2022-01-09,2026-10-15,0,
+sales.shipment_lines,shipment_line_id,BIGINT,True,0,1,195000,0,
+sales.shipment_lines,shipment_id,BIGINT,True,0,1,52000,0,sales.shipments
+sales.shipment_lines,sales_order_line_id,BIGINT,True,0,1,180000,0,sales.sales_order_lines
+sales.shipment_lines,product_id,BIGINT,True,0,1,1500,0,product.products
+sales.shipment_lines,lot_id,BIGINT,False,0,1,1500,0,inventory.inventory_lots
+sales.shipment_lines,shipped_quantity,"NUMERIC(16,3)",True,0,10,52,0,
+sales.shipment_lines,uom_id,BIGINT,True,0,1,1,0,master_data.units_of_measure
+sales.shipment_lines,unit_price,"NUMERIC(18,4)",True,0,100,400,0,
+sales.shipment_lines,line_amount,"NUMERIC(18,2)",True,0,1000,20800,0,
+sales.sales_invoices,sales_invoice_id,BIGINT,True,0,1,50000,0,
+sales.sales_invoices,invoice_number,VARCHAR(45),True,0,SAIN-000001,SAIN-050000,0,
+sales.sales_invoices,customer_id,BIGINT,True,0,1,18000,0,sales.customers
+sales.sales_invoices,customer_site_id,BIGINT,False,0,18001,36000,0,sales.customer_sites
+sales.sales_invoices,sales_order_id,BIGINT,False,0,1,48000,0,sales.sales_orders
+sales.sales_invoices,shipment_id,BIGINT,False,0,1,50000,0,sales.shipments
+sales.sales_invoices,legal_entity_id,BIGINT,True,0,1,12,0,organization.legal_entities
+sales.sales_invoices,invoice_date,DATE,True,0,2022-01-10,2026-10-16,0,
+sales.sales_invoices,due_date,DATE,True,0,2022-02-09,2026-11-15,0,
+sales.sales_invoices,currency_id,BIGINT,True,0,15,15,0,master_data.currencies
+sales.sales_invoices,exchange_rate,"NUMERIC(18,8)",True,0,1,1,0,
+sales.sales_invoices,subtotal_amount,"NUMERIC(18,2)",True,0,5030,44680,0,
+sales.sales_invoices,tax_amount,"NUMERIC(18,2)",True,0,251.5,2234,0,
+sales.sales_invoices,total_amount,"NUMERIC(18,2)",True,0,5281.5,46914,0,
+sales.sales_invoices,invoice_status,VARCHAR(20),True,0,Posted,Posted,0,
+sales.sales_invoices,created_at,TIMESTAMP,True,0,2022-01-10,2026-10-16,0,
+sales.sales_invoice_lines,sales_invoice_line_id,BIGINT,True,0,1,150000,0,
+sales.sales_invoice_lines,sales_invoice_id,BIGINT,True,0,1,50000,0,sales.sales_invoices
+sales.sales_invoice_lines,sales_order_line_id,BIGINT,False,0,1,144000,0,sales.sales_order_lines
+sales.sales_invoice_lines,shipment_line_id,BIGINT,False,0,1,187999,0,sales.shipment_lines
+sales.sales_invoice_lines,product_id,BIGINT,True,0,1,1500,0,product.products
+sales.sales_invoice_lines,invoiced_quantity,"NUMERIC(16,3)",True,0,10,52,0,
+sales.sales_invoice_lines,uom_id,BIGINT,True,0,1,1,0,master_data.units_of_measure
+sales.sales_invoice_lines,unit_price,"NUMERIC(18,4)",True,0,100,400,0,
+sales.sales_invoice_lines,line_amount,"NUMERIC(18,2)",True,0,1000,20800,0,
+sales.customer_payments,customer_payment_id,BIGINT,True,0,1,72000,0,
+sales.customer_payments,payment_reference,VARCHAR(60),True,0,CUPA-000001,CUPA-072000,0,
+sales.customer_payments,customer_id,BIGINT,True,0,1,18000,0,sales.customers
+sales.customer_payments,legal_entity_id,BIGINT,True,0,1,12,0,organization.legal_entities
+sales.customer_payments,payment_date,DATE,True,0,2022-01-30,2026-11-09,0,
+sales.customer_payments,currency_id,BIGINT,True,0,15,15,0,master_data.currencies
+sales.customer_payments,exchange_rate,"NUMERIC(18,8)",True,0,1,1,0,
+sales.customer_payments,payment_amount,"NUMERIC(18,2)",True,0,1760.5,46914,0,
+sales.customer_payments,payment_method,VARCHAR(25),True,0,Bank transfer,Bank transfer,0,
+sales.customer_payments,bank_reference,VARCHAR(100),False,0,WIRE-000001,WIRE-072000,0,
+sales.customer_payments,payment_status,VARCHAR(20),True,0,Posted,Posted,0,
+sales.customer_payments,created_at,TIMESTAMP,True,0,2022-01-30,2026-11-09,0,
+sales.payment_allocations,payment_allocation_id,BIGINT,True,0,1,110000,0,
+sales.payment_allocations,customer_payment_id,BIGINT,True,0,1,72000,0,sales.customer_payments
+sales.payment_allocations,sales_invoice_id,BIGINT,True,0,1,50000,0,sales.sales_invoices
+sales.payment_allocations,allocated_amount,"NUMERIC(18,2)",True,0,1760.5,23457,0,
+sales.payment_allocations,allocation_date,DATE,True,0,2022-01-30,2026-11-14,0,
+sales.payment_allocations,created_at,TIMESTAMP,True,0,2022-01-30,2026-11-14,0,
+sales.sales_returns,sales_return_id,BIGINT,True,0,1,9000,0,
+sales.sales_returns,return_number,VARCHAR(45),True,0,SARE-000001,SARE-009000,0,
+sales.sales_returns,customer_id,BIGINT,True,0,1,9000,0,sales.customers
+sales.sales_returns,sales_order_id,BIGINT,False,0,1,9000,0,sales.sales_orders
+sales.sales_returns,sales_invoice_id,BIGINT,False,0,1,9000,0,sales.sales_invoices
+sales.sales_returns,shipment_id,BIGINT,False,0,1,9000,0,sales.shipments
+sales.sales_returns,return_date,DATE,True,0,2022-01-24,2026-10-29,0,
+sales.sales_returns,return_reason,VARCHAR(40),True,0,Field failure,Transit damage,0,
+sales.sales_returns,return_status,VARCHAR(25),True,0,Received,Received,0,
+sales.sales_returns,created_at,TIMESTAMP,True,0,2022-01-24,2026-10-29,0,
+sales.sales_return_lines,sales_return_line_id,BIGINT,True,0,1,18000,0,
+sales.sales_return_lines,sales_return_id,BIGINT,True,0,1,9000,0,sales.sales_returns
+sales.sales_return_lines,sales_order_line_id,BIGINT,False,0,1,57000,0,sales.sales_order_lines
+sales.sales_return_lines,product_id,BIGINT,True,0,1,1500,0,product.products
+sales.sales_return_lines,lot_id,BIGINT,False,0,1,1500,0,inventory.inventory_lots
+sales.sales_return_lines,returned_quantity,"NUMERIC(16,3)",True,0,1,2,0,
+sales.sales_return_lines,uom_id,BIGINT,True,0,1,1,0,master_data.units_of_measure
+sales.sales_return_lines,unit_credit_amount,"NUMERIC(18,4)",False,0,100,400,0,
+sales.sales_return_lines,return_disposition,VARCHAR(25),True,0,Inspect,Rework,0,
+sales.dealer_targets,dealer_target_id,BIGINT,True,0,1,12000,0,
+sales.dealer_targets,dealer_id,BIGINT,True,0,1,3200,0,sales.dealers
+sales.dealer_targets,target_period_start,DATE,True,0,2022-01-01,2025-01-01,0,
+sales.dealer_targets,target_period_end,DATE,True,0,2022-12-31,2025-12-31,0,
+sales.dealer_targets,product_id,BIGINT,False,0,1,1500,0,product.products
+sales.dealer_targets,target_quantity,"NUMERIC(16,3)",False,0,200,399,0,
+sales.dealer_targets,target_revenue,"NUMERIC(18,2)",False,0,20300,158800,0,
+sales.dealer_targets,currency_id,BIGINT,False,0,15,15,0,master_data.currencies
+sales.dealer_targets,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+sales.dealer_commissions,dealer_commission_id,BIGINT,True,0,1,15000,0,
+sales.dealer_commissions,dealer_id,BIGINT,True,0,1,3200,0,sales.dealers
+sales.dealer_commissions,sales_order_id,BIGINT,False,0,1,39200,0,sales.sales_orders
+sales.dealer_commissions,sales_invoice_id,BIGINT,False,0,1,50000,0,sales.sales_invoices
+sales.dealer_commissions,commission_period_start,DATE,True,0,2022-01-01,2026-10-01,0,
+sales.dealer_commissions,commission_period_end,DATE,True,0,2022-01-31,2026-10-31,0,
+sales.dealer_commissions,commission_base_amount,"NUMERIC(18,2)",True,0,2515,44680,0,
+sales.dealer_commissions,commission_rate_percent,"NUMERIC(7,4)",True,0,3,3,0,
+sales.dealer_commissions,commission_amount,"NUMERIC(18,2)",True,0,75.45,1340.4,0,
+sales.dealer_commissions,currency_id,BIGINT,True,0,15,15,0,master_data.currencies
+sales.dealer_commissions,commission_status,VARCHAR(20),True,0,Accrued,Accrued,0,
+sales.dealer_commissions,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+finance.chart_of_accounts,account_id,BIGINT,True,0,1,1200,0,
+finance.chart_of_accounts,account_code,VARCHAR(30),True,0,CHOFAC-000001,CHOFAC-001200,0,
+finance.chart_of_accounts,account_name,VARCHAR(150),True,0,Accumulated depreciation 1,Trade receivables 99,0,
+finance.chart_of_accounts,account_type,VARCHAR(25),True,0,Asset,Revenue,0,
+finance.chart_of_accounts,account_subtype,VARCHAR(40),False,1200,,,0,
+finance.chart_of_accounts,parent_account_id,BIGINT,False,0,1,1200,0,finance.chart_of_accounts
+finance.chart_of_accounts,normal_balance,VARCHAR(10),True,0,Credit,Debit,0,
+finance.chart_of_accounts,is_control_account,BOOLEAN,True,0,false,true,0,
+finance.chart_of_accounts,is_active,BOOLEAN,True,0,true,true,0,
+finance.chart_of_accounts,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+finance.cost_centres,cost_centre_id,BIGINT,True,0,1,450,0,
+finance.cost_centres,cost_centre_code,VARCHAR(30),True,0,COCE-000001,COCE-000450,0,
+finance.cost_centres,cost_centre_name,VARCHAR(120),True,0,Novatech Bangkok Plant 20 Cost Centre 100,Novatech Stuttgart Plant 35 Cost Centre 75,0,
+finance.cost_centres,legal_entity_id,BIGINT,True,0,1,12,0,organization.legal_entities
+finance.cost_centres,plant_id,BIGINT,False,0,1,40,0,organization.plants
+finance.cost_centres,department_code,VARCHAR(30),False,0,DE-000001,DE-000012,0,
+finance.cost_centres,manager_employee_id,BIGINT,False,0,1,40,0,organization.employees
+finance.cost_centres,is_active,BOOLEAN,True,0,true,true,0,
+finance.cost_centres,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+finance.fiscal_periods,fiscal_period_id,BIGINT,True,0,1,60,0,
+finance.fiscal_periods,legal_entity_id,BIGINT,True,0,1,12,0,organization.legal_entities
+finance.fiscal_periods,fiscal_year,INTEGER,True,0,2022,2026,0,
+finance.fiscal_periods,period_number,SMALLINT,True,0,1,1,0,
+finance.fiscal_periods,period_name,VARCHAR(30),True,0,FY 2022,FY 2026,0,
+finance.fiscal_periods,period_start_date,DATE,True,0,2022-01-01,2026-01-01,0,
+finance.fiscal_periods,period_end_date,DATE,True,0,2022-12-31,2026-12-31,0,
+finance.fiscal_periods,period_status,VARCHAR(15),True,0,Closed,Closed,0,
+finance.fiscal_periods,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+finance.journal_entries,journal_entry_id,BIGINT,True,0,1,180000,0,
+finance.journal_entries,journal_number,VARCHAR(45),True,0,JOEN-000001,JOEN-180000,0,
+finance.journal_entries,legal_entity_id,BIGINT,True,0,1,12,0,organization.legal_entities
+finance.journal_entries,fiscal_period_id,BIGINT,True,0,1,60,0,finance.fiscal_periods
+finance.journal_entries,journal_date,DATE,True,0,2022-01-01,2026-12-31,0,
+finance.journal_entries,posting_date,DATE,False,0,2022-01-01,2026-12-31,0,
+finance.journal_entries,journal_source,VARCHAR(30),True,0,AP bill,Expense,0,
+finance.journal_entries,source_document_type,VARCHAR(40),False,0,AP bill,Posting batch,0,
+finance.journal_entries,source_document_id,BIGINT,False,0,1,180000,0,
+finance.journal_entries,journal_description,TEXT,False,0,1 source event(s),8 source event(s),0,
+finance.journal_entries,journal_status,VARCHAR(20),True,0,Posted,Posted,0,
+finance.journal_entries,created_by_employee_id,BIGINT,False,0,1,6000,0,organization.employees
+finance.journal_entries,created_at,TIMESTAMP,True,0,2022-01-01,2026-12-31,0,
+finance.journal_lines,journal_line_id,BIGINT,True,0,1,720000,0,
+finance.journal_lines,journal_entry_id,BIGINT,True,0,1,180000,0,finance.journal_entries
+finance.journal_lines,line_number,INTEGER,True,0,1,4,0,
+finance.journal_lines,account_id,BIGINT,True,0,1,12,0,finance.chart_of_accounts
+finance.journal_lines,cost_centre_id,BIGINT,False,0,1,12,0,finance.cost_centres
+finance.journal_lines,debit_amount,"NUMERIC(20,2)",True,0,0,307673.1,0,
+finance.journal_lines,credit_amount,"NUMERIC(20,2)",True,0,0,307673.1,0,
+finance.journal_lines,currency_id,BIGINT,True,0,15,15,0,master_data.currencies
+finance.journal_lines,exchange_rate,"NUMERIC(18,8)",True,0,1,1,0,
+finance.journal_lines,functional_debit_amount,"NUMERIC(20,2)",True,0,0,307673.1,0,
+finance.journal_lines,functional_credit_amount,"NUMERIC(20,2)",True,0,0,307673.1,0,
+finance.journal_lines,line_description,TEXT,False,0,AP bill,Expense,0,
+finance.budgets,budget_id,BIGINT,True,0,1,3600,0,
+finance.budgets,budget_code,VARCHAR(40),True,0,BU-000001,BU-003600,0,
+finance.budgets,legal_entity_id,BIGINT,True,0,1,12,0,organization.legal_entities
+finance.budgets,fiscal_year,INTEGER,True,0,2022,2026,0,
+finance.budgets,budget_version,VARCHAR(20),True,0,V1,V9,0,
+finance.budgets,budget_status,VARCHAR(20),True,0,Approved,Superseded,0,
+finance.budgets,created_by_employee_id,BIGINT,False,0,1,3600,0,organization.employees
+finance.budgets,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+finance.budget_lines,budget_line_id,BIGINT,True,0,1,43200,0,
+finance.budget_lines,budget_id,BIGINT,True,0,1,3600,0,finance.budgets
+finance.budget_lines,fiscal_period_id,BIGINT,True,0,1,60,0,finance.fiscal_periods
+finance.budget_lines,account_id,BIGINT,True,0,8,140,0,finance.chart_of_accounts
+finance.budget_lines,cost_centre_id,BIGINT,False,0,1,12,0,finance.cost_centres
+finance.budget_lines,budget_amount,"NUMERIC(20,2)",True,0,200000,380000,0,
+finance.budget_lines,currency_id,BIGINT,True,0,15,15,0,master_data.currencies
+finance.budget_lines,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+finance.customer_invoices,ar_invoice_id,BIGINT,True,0,1,50000,0,
+finance.customer_invoices,sales_invoice_id,BIGINT,False,0,1,50000,0,sales.sales_invoices
+finance.customer_invoices,customer_id,BIGINT,True,0,1,18000,0,sales.customers
+finance.customer_invoices,legal_entity_id,BIGINT,True,0,1,12,0,organization.legal_entities
+finance.customer_invoices,invoice_number,VARCHAR(45),True,0,SAIN-000001,SAIN-050000,0,
+finance.customer_invoices,invoice_date,DATE,True,0,2022-01-10,2026-10-16,0,
+finance.customer_invoices,due_date,DATE,True,0,2022-02-09,2026-11-15,0,
+finance.customer_invoices,currency_id,BIGINT,True,0,15,15,0,master_data.currencies
+finance.customer_invoices,exchange_rate,"NUMERIC(18,8)",True,0,1,1,0,
+finance.customer_invoices,invoice_amount,"NUMERIC(20,2)",True,0,5281.5,46914,0,
+finance.customer_invoices,open_amount,"NUMERIC(20,2)",True,0,0,4691.4,0,
+finance.customer_invoices,ar_status,VARCHAR(20),True,0,Partial,Settled,0,
+finance.customer_invoices,created_at,TIMESTAMP,True,0,2022-01-10,2026-10-16,0,
+finance.customer_receipts,ar_receipt_id,BIGINT,True,0,1,72000,0,
+finance.customer_receipts,customer_payment_id,BIGINT,False,0,1,72000,0,sales.customer_payments
+finance.customer_receipts,customer_id,BIGINT,True,0,1,18000,0,sales.customers
+finance.customer_receipts,legal_entity_id,BIGINT,True,0,1,12,0,organization.legal_entities
+finance.customer_receipts,receipt_reference,VARCHAR(60),True,0,CUPA-000001,CUPA-072000,0,
+finance.customer_receipts,receipt_date,DATE,True,0,2022-01-30,2026-11-09,0,
+finance.customer_receipts,currency_id,BIGINT,True,0,15,15,0,master_data.currencies
+finance.customer_receipts,exchange_rate,"NUMERIC(18,8)",True,0,1,1,0,
+finance.customer_receipts,receipt_amount,"NUMERIC(20,2)",True,0,1760.5,46914,0,
+finance.customer_receipts,receipt_status,VARCHAR(20),True,0,Posted,Posted,0,
+finance.customer_receipts,created_at,TIMESTAMP,True,0,2022-01-30,2026-11-09,0,
+finance.receipt_allocations,receipt_allocation_id,BIGINT,True,0,1,110000,0,
+finance.receipt_allocations,ar_receipt_id,BIGINT,True,0,1,72000,0,finance.customer_receipts
+finance.receipt_allocations,ar_invoice_id,BIGINT,True,0,1,50000,0,finance.customer_invoices
+finance.receipt_allocations,allocated_amount,"NUMERIC(20,2)",True,0,1760.5,23457,0,
+finance.receipt_allocations,allocation_date,DATE,True,0,2022-01-30,2026-11-14,0,
+finance.receipt_allocations,created_at,TIMESTAMP,True,0,2022-01-30,2026-11-14,0,
+finance.supplier_bills,ap_bill_id,BIGINT,True,0,1,28000,0,
+finance.supplier_bills,supplier_invoice_id,BIGINT,False,0,1,28000,0,procurement.supplier_invoices
+finance.supplier_bills,supplier_id,BIGINT,True,0,1,1200,0,supplier.suppliers
+finance.supplier_bills,legal_entity_id,BIGINT,True,0,1,12,0,organization.legal_entities
+finance.supplier_bills,bill_number,VARCHAR(60),True,0,SUIN-000001,SUIN-028000,0,
+finance.supplier_bills,bill_date,DATE,True,0,2022-01-15,2026-10-20,0,
+finance.supplier_bills,due_date,DATE,True,0,2022-02-14,2026-11-19,0,
+finance.supplier_bills,currency_id,BIGINT,True,0,15,15,0,master_data.currencies
+finance.supplier_bills,exchange_rate,"NUMERIC(18,8)",True,0,1,1,0,
+finance.supplier_bills,bill_amount,"NUMERIC(20,2)",True,0,7686,69552,0,
+finance.supplier_bills,open_amount,"NUMERIC(20,2)",True,0,0,6955.2,0,
+finance.supplier_bills,ap_status,VARCHAR(20),True,0,Partial,Settled,0,
+finance.supplier_bills,created_at,TIMESTAMP,True,0,2022-01-15,2026-10-20,0,
+finance.supplier_payments,supplier_payment_id,BIGINT,True,0,1,36000,0,
+finance.supplier_payments,supplier_id,BIGINT,True,0,1,1200,0,supplier.suppliers
+finance.supplier_payments,legal_entity_id,BIGINT,True,0,1,12,0,organization.legal_entities
+finance.supplier_payments,payment_reference,VARCHAR(60),True,0,SUPA-000001,SUPA-036000,0,
+finance.supplier_payments,payment_date,DATE,True,0,2022-02-04,2026-11-14,0,
+finance.supplier_payments,currency_id,BIGINT,True,0,15,15,0,master_data.currencies
+finance.supplier_payments,exchange_rate,"NUMERIC(18,8)",True,0,1,1,0,
+finance.supplier_payments,payment_amount,"NUMERIC(20,2)",True,0,4284,69552,0,
+finance.supplier_payments,payment_status,VARCHAR(20),True,0,Posted,Posted,0,
+finance.supplier_payments,bank_reference,VARCHAR(100),False,36000,,,0,
+finance.supplier_payments,created_at,TIMESTAMP,True,0,2022-02-04,2026-11-14,0,
+finance.supplier_payment_allocations,supplier_payment_allocation_id,BIGINT,True,0,1,60000,0,
+finance.supplier_payment_allocations,supplier_payment_id,BIGINT,True,0,1,36000,0,finance.supplier_payments
+finance.supplier_payment_allocations,ap_bill_id,BIGINT,True,0,1,28000,0,finance.supplier_bills
+finance.supplier_payment_allocations,allocated_amount,"NUMERIC(20,2)",True,0,3843,34776,0,
+finance.supplier_payment_allocations,allocation_date,DATE,True,0,2022-02-04,2026-11-19,0,
+finance.supplier_payment_allocations,created_at,TIMESTAMP,True,0,2022-02-04,2026-11-19,0,
+finance.expenses,expense_id,BIGINT,True,0,1,42000,0,
+finance.expenses,expense_reference,VARCHAR(45),True,0,EX-000001,EX-042000,0,
+finance.expenses,legal_entity_id,BIGINT,True,0,1,12,0,organization.legal_entities
+finance.expenses,cost_centre_id,BIGINT,False,0,1,450,0,finance.cost_centres
+finance.expenses,account_id,BIGINT,True,0,8,8,0,finance.chart_of_accounts
+finance.expenses,employee_id,BIGINT,False,0,1,40,0,organization.employees
+finance.expenses,expense_date,DATE,True,0,2022-01-01,2026-10-06,0,
+finance.expenses,posting_date,DATE,False,0,2022-01-01,2026-10-06,0,
+finance.expenses,expense_category,VARCHAR(35),True,0,Maintenance,Utilities,0,
+finance.expenses,description,TEXT,False,0,Field service travel,Preventive maintenance,0,
+finance.expenses,currency_id,BIGINT,True,0,15,15,0,master_data.currencies
+finance.expenses,exchange_rate,"NUMERIC(18,8)",True,0,1,1,0,
+finance.expenses,expense_amount,"NUMERIC(20,2)",True,0,100,1995,0,
+finance.expenses,expense_status,VARCHAR(20),True,0,Paid,Paid,0,
+finance.expenses,created_at,TIMESTAMP,True,0,2022-01-01,2026-10-06,0,
+finance.fixed_assets,fixed_asset_id,BIGINT,True,0,1,8500,0,
+finance.fixed_assets,asset_number,VARCHAR(45),True,0,FIAS-000001,FIAS-008500,0,
+finance.fixed_assets,asset_name,VARCHAR(150),True,0,Assembly cell 10,Test bench 996,0,
+finance.fixed_assets,legal_entity_id,BIGINT,True,0,1,12,0,organization.legal_entities
+finance.fixed_assets,plant_id,BIGINT,False,0,1,40,0,organization.plants
+finance.fixed_assets,asset_account_id,BIGINT,True,0,11,11,0,finance.chart_of_accounts
+finance.fixed_assets,accumulated_depreciation_account_id,BIGINT,True,0,10,10,0,finance.chart_of_accounts
+finance.fixed_assets,depreciation_expense_account_id,BIGINT,True,0,9,9,0,finance.chart_of_accounts
+finance.fixed_assets,acquisition_date,DATE,True,0,2022-01-01,2026-01-01,0,
+finance.fixed_assets,capitalisation_date,DATE,False,0,2022-01-01,2026-01-01,0,
+finance.fixed_assets,acquisition_cost,"NUMERIC(20,2)",True,0,60000,209400,0,
+finance.fixed_assets,residual_value,"NUMERIC(20,2)",True,0,6000,20940,0,
+finance.fixed_assets,useful_life_months,INTEGER,True,0,60,60,0,
+finance.fixed_assets,depreciation_method,VARCHAR(25),True,0,Straight-line,Straight-line,0,
+finance.fixed_assets,asset_status,VARCHAR(20),True,0,In service,In service,0,
+finance.fixed_assets,created_at,TIMESTAMP,True,0,2022-01-01,2026-01-01,0,
+finance.asset_depreciation,asset_depreciation_id,BIGINT,True,0,1,102000,0,
+finance.asset_depreciation,fixed_asset_id,BIGINT,True,0,1,8500,0,finance.fixed_assets
+finance.asset_depreciation,fiscal_period_id,BIGINT,True,0,1,60,0,finance.fiscal_periods
+finance.asset_depreciation,depreciation_date,DATE,True,0,2022-01-31,2026-12-31,0,
+finance.asset_depreciation,depreciation_amount,"NUMERIC(20,2)",True,0,900,3141,0,
+finance.asset_depreciation,accumulated_depreciation,"NUMERIC(20,2)",True,0,900,37692,0,
+finance.asset_depreciation,journal_entry_id,BIGINT,False,0,179521,180000,0,finance.journal_entries
+finance.asset_depreciation,created_at,TIMESTAMP,True,0,2022-01-31,2026-12-31,0,
+finance.tax_transactions,tax_transaction_id,BIGINT,True,0,1,65000,0,
+finance.tax_transactions,legal_entity_id,BIGINT,True,0,1,12,0,organization.legal_entities
+finance.tax_transactions,fiscal_period_id,BIGINT,True,0,1,60,0,finance.fiscal_periods
+finance.tax_transactions,transaction_date,DATE,True,0,2022-01-10,2026-10-20,0,
+finance.tax_transactions,source_document_type,VARCHAR(40),True,0,Sales invoice,Supplier invoice,0,
+finance.tax_transactions,source_document_id,BIGINT,True,0,1,50000,0,
+finance.tax_transactions,tax_type,VARCHAR(30),True,0,Input,Output,0,
+finance.tax_transactions,tax_code,VARCHAR(30),True,0,MODEL5,MODEL5,0,
+finance.tax_transactions,taxable_amount,"NUMERIC(20,2)",True,0,5030,66240,0,
+finance.tax_transactions,tax_rate_percent,"NUMERIC(8,4)",True,0,5,5,0,
+finance.tax_transactions,tax_amount,"NUMERIC(20,2)",True,0,251.5,3312,0,
+finance.tax_transactions,currency_id,BIGINT,True,0,15,15,0,master_data.currencies
+finance.tax_transactions,created_at,TIMESTAMP,True,0,2022-01-10,2026-10-20,0,
+finance.bank_accounts,bank_account_id,BIGINT,True,0,1,220,0,
+finance.bank_accounts,legal_entity_id,BIGINT,True,0,1,12,0,organization.legal_entities
+finance.bank_accounts,bank_name,VARCHAR(120),True,0,Atlas Trade Bank,Meridian Commercial Bank,0,
+finance.bank_accounts,account_name,VARCHAR(120),True,0,LEEN-000001 USD operating 1,LEEN-000012 USD operating 96,0,
+finance.bank_accounts,account_reference_masked,VARCHAR(40),True,0,XXXX-00001,XXXX-00220,0,
+finance.bank_accounts,currency_id,BIGINT,True,0,15,15,0,master_data.currencies
+finance.bank_accounts,country_id,BIGINT,True,0,1,12,0,master_data.countries
+finance.bank_accounts,account_type,VARCHAR(25),True,0,Operating,Operating,0,
+finance.bank_accounts,is_active,BOOLEAN,True,0,true,true,0,
+finance.bank_accounts,created_at,TIMESTAMP,True,0,2022-01-01 00:00:00,2022-01-01 00:00:00,0,
+finance.bank_transactions,bank_transaction_id,BIGINT,True,0,1,150000,0,
+finance.bank_transactions,bank_account_id,BIGINT,True,0,1,204,0,finance.bank_accounts
+finance.bank_transactions,statement_reference,VARCHAR(60),True,0,BATR-000001,BATR-150000,0,
+finance.bank_transactions,transaction_date,DATE,True,0,2022-01-01,2026-11-14,0,
+finance.bank_transactions,value_date,DATE,False,0,2022-01-01,2026-11-14,0,
+finance.bank_transactions,transaction_type,VARCHAR(20),True,0,Credit,Debit,0,
+finance.bank_transactions,description,TEXT,False,0,AP payment,Expense,0,
+finance.bank_transactions,debit_amount,"NUMERIC(20,2)",True,0,0,69552,0,
+finance.bank_transactions,credit_amount,"NUMERIC(20,2)",True,0,0,46914,0,
+finance.bank_transactions,currency_id,BIGINT,True,0,15,15,0,master_data.currencies
+finance.bank_transactions,matched_status,VARCHAR(20),True,0,Matched,Unmatched,0,
+finance.bank_transactions,created_at,TIMESTAMP,True,0,2022-01-01,2026-11-14,0,
+finance.bank_reconciliations,bank_reconciliation_id,BIGINT,True,0,1,18000,0,
+finance.bank_reconciliations,bank_transaction_id,BIGINT,True,0,8,144000,0,finance.bank_transactions
+finance.bank_reconciliations,journal_entry_id,BIGINT,False,0,96004,179517,0,finance.journal_entries
+finance.bank_reconciliations,ar_receipt_id,BIGINT,False,9000,8,72000,0,finance.customer_receipts
+finance.bank_reconciliations,supplier_payment_id,BIGINT,False,13500,8,36000,0,finance.supplier_payments
+finance.bank_reconciliations,matched_amount,"NUMERIC(20,2)",True,0,100,62596.8,0,
+finance.bank_reconciliations,reconciliation_date,DATE,True,0,2022-01-01,2026-11-11,0,
+finance.bank_reconciliations,reconciliation_status,VARCHAR(20),True,0,Matched,Matched,0,
+finance.bank_reconciliations,match_method,VARCHAR(20),True,0,Reference and amount,Reference and amount,0,
+finance.bank_reconciliations,created_at,TIMESTAMP,True,0,2022-01-01,2026-11-11,0,
