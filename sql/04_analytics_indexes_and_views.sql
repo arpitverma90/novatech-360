@@ -1,4 +1,4 @@
--- Apex Mobility & Engineering Ltd. (Novatech Dataset)
+-- Novatech Global Industries (Novatech Dataset)
 -- Performance Indexes & Pre-Aggregated Analytics Materialized Views
 -- Idempotent script: safe to re-run.
 

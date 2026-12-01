@@ -1,7 +1,7 @@
-# Apex Mobility & Engineering Ltd. — Technical & Deployment Documentation
+# Novatech Global Industries — Technical & Deployment Documentation
 
 ## 1. System Architecture
-The platform is a single-page integrated Streamlit enterprise intelligence application backed by PostgreSQL (`novatech` — 10 schemas, 112 tables, 12,601,444 records) and a two-stage analytical & AI architecture:
+The platform is a static GitHub Pages & Vercel web dashboard (`index.html`, `styles.css`, `app.js`) backed by pre-exported JSON snapshots (`data/*.json`) generated from PostgreSQL (`novatech` — 10 schemas, 112 tables, 12,601,444 records) using a two-stage analytical & AI architecture:
 
 ```
 PostgreSQL (112 Tables + 387 FKs + analytics.mv_* Materialized Views)
@@ -9,20 +9,21 @@ PostgreSQL (112 Tables + 387 FKs + analytics.mv_* Materialized Views)
         ▼  (Stage A: Deterministic SQL & Python Analytics)
 analytics/  (exec_org_prod, proc_inv, mfg_qual, sales_fin, cross_functional)
         │
-        ├──► Streamlit Institutional Terminal UI (10 Horizontal Sections, Light/Dark Themes)
-        │
-        ▼  (Stage B: Structured JSON Evidence -> Reusable AI Framework)
-ai/  (ai_service, ai_context_builder, ai_anomaly_detector, ai_insights_generator, ai_chat_assistant, ai_response_validator)
+        ├──► scripts/export_dashboard_data.py ──► data/*.json
+        │                                               │
+        ▼  (Stage B: Structured JSON Evidence)          ▼
+ai/  (ai_service, ai_context_builder, ...) ──► Static Web UI (GitHub Pages / Vercel)
 ```
 
 ### Directory Layout
-- `app.py`: Single-page Streamlit entrypoint with 10 horizontal navigation tabs, shared `GlobalFilters`, and theme switcher.
+- `index.html`, `styles.css`, `app.js`: Zero-build static dashboard (10 workspaces, Workflows A–F tabs, Light/Dark theme switcher, Plotly.js charts, searchable paginated tables).
+- `vercel.json` & `.nojekyll`: Zero-config deployment definitions for Vercel and GitHub Pages.
+- `scripts/export_dashboard_data.py`: Refreshes `data/meta.json` and `data/snapshot_*.json` from PostgreSQL.
 - `app_core/`:
   - `config.py`: `.env` / environment configuration (`PG_*`, `OPENAI_*`, `DISABLE_SQLALCHEMY_CEXT=1`).
   - `db.py`: Pooled SQLAlchemy engine, parameterized SQL helpers, and SQL-level `LIMIT/OFFSET` pagination.
   - `filters.py`: Unified `GlobalFilters` dataclass and parameterized SQL WHERE builders.
   - `theme.py`: Reusable `ThemeTokens` for **Light Institutional Theme (default)** (`#F5F6F8`, `#172B4D`, `#FFFFFF`, `#2878C8`, `#D5A63C`) and **Premium Dark Terminal Theme** (`#0B1220`, `#111C33`, `#3B82F6`, `#E5B84B`), plus standardized Plotly styling.
-  - `components.py`: Institutional KPI cards, alternating-row financial tables, pagination controls, anomaly monitors, and the 8-part AI Insights Panel + Domain Chat Assistant.
 - `analytics/`: Stage A deterministic SQL + Python KPI calculations, Z-score/IQR anomaly detection, and all 6 cross-functional workflows (A–F) + Pearson/Spearman correlation matrix.
 - `ai/`: Central reusable OpenAI client (`ai_service.py`), 3-layer context builders (`ai_context_builder.py`), domain/executive prompt templates (`ai_prompt_templates.py`), cross-domain pattern detector (`ai_anomaly_detector.py`), deterministic offline + OpenAI synthesis (`ai_insights_generator.py`), natural-language Q&A (`ai_chat_assistant.py`), and response validator + JSONL audit logger (`ai_response_validator.py`).
 - `sql/04_analytics_indexes_and_views.sql`: 34 B-tree indexes and 8 monthly materialized views (`analytics.mv_*`) compressing 6M attendance rows, 1.2M inventory movements, and 720K journal lines into sub-second query cubes.
@@ -67,9 +68,10 @@ ai/  (ai_service, ai_context_builder, ai_anomaly_detector, ai_insights_generator
    ```powershell
    python -m pytest -v
    ```
-4. Launch the Streamlit application:
+4. Export static JSON snapshots and launch a local preview server (or deploy via GitHub Pages / Vercel):
    ```powershell
-   python -m streamlit run app.py
+   python scripts/export_dashboard_data.py
+   python -m http.server 8501
    ```
 
 ---

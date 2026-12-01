@@ -286,7 +286,7 @@ button[kind="secondary"]:hover {{
     color: var(--accent-primary) !important;
 }}
 
-/* Native Streamlit Metric Cards */
+/* Metric Summary Cards */
 div[data-testid="stMetric"] {{
     background-color: var(--bg-card);
     border: 1px solid var(--border-color);

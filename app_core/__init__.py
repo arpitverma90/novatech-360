@@ -1,1 +1,1 @@
-"""Core infrastructure package for Apex Mobility & Engineering Ltd. Enterprise Intelligence."""
+"""Core infrastructure package for Novatech Global Industries Enterprise Intelligence."""

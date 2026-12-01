@@ -1,6 +1,6 @@
-# Apex Mobility & Engineering Ltd. — Cross-Functional Enterprise Intelligence & Decision Support Platform
+# NOVATECH 360 — Novatech Global Industries Cross-Functional Enterprise Intelligence & Decision Support Platform
 
-An enterprise-grade, AI-powered Business Intelligence and Decision Support Platform built with **Python, PostgreSQL, Streamlit, Pandas, SQLAlchemy/psycopg2, and Plotly** on top of the **112-table, 12.6M-record Novatech Global Industries manufacturing dataset**.
+An enterprise-grade, AI-powered Business Intelligence and Decision Support Platform built with **Python, PostgreSQL, SQL, Pandas, SQLAlchemy/psycopg2, Plotly.js, and static Web Standards (HTML/CSS/JS)** on top of the **112-table, 12.6M-record Novatech Global Industries manufacturing dataset**—ready to deploy directly on **GitHub Pages** and **Vercel**.
 
 Rather than operating as isolated departmental reports, the platform connects **Procurement → Inventory → Manufacturing → Quality → Sales → Finance & Workforce** into one unified analytical ecosystem powered by a **Calculate First, Interpret Second** two-stage AI architecture.
 
@@ -46,11 +46,11 @@ Rather than operating as isolated departmental reports, the platform connects **
                │                                           │  Compact Stage-A
                ▼                                           ▼  JSON Evidence
 ┌──────────────────────────────┐             ┌───────────────────────────────┐
-│  Streamlit Institutional UI  │             │  Stage B: 3-Layer AI Engine   │
-│  • 10 Horizontal Sections    │             │  • Layer 1: 9 Domain Analysts │
-│  • Shared Global Filters     │◄────────────┤  • Layer 2: Cross-Functional  │
+│  Static Web BI Terminal      │             │  Stage B: 3-Layer AI Engine   │
+│  • index.html / app.js       │             │  • Layer 1: 9 Domain Analysts │
+│  • 10 Horizontal Workspaces  │◄────────────┤  • Layer 2: Cross-Functional  │
 │  • Light / Dark Themes       │             │  • Layer 3: Executive Advisor │
-│  • SQL LIMIT/OFFSET Tables   │             │  • Validator + JSONL Audit Log│
+│  • GitHub Pages & Vercel     │             │  • Validator + JSONL Audit Log│
 └──────────────────────────────┘             └───────────────────────────────┘
 ```
 
@@ -106,7 +106,7 @@ Every tab embeds the **8-Part Standard AI Insights Panel** plus a **Domain-Aware
 ### Reliability & Audit Controls
 - **Output Validation (`ai/ai_response_validator.py`):** Enforces all 8 required sections and flags/softens unsupported causal claims or unverified fraud accusations.
 - **Audit Logging:** Every generated insight is persisted with timestamp, layer, domain, active filters, and source table lineage to `logs/ai_audit_log.jsonl`.
-- **LLM Caching & Rate Limits (`ai/ai_service.py`):** Caches responses by `(domain, context_hash, prompt)` and enforces configurable daily call caps so routine Streamlit reruns never trigger redundant API calls.
+- **LLM Caching & Rate Limits (`ai/ai_service.py`):** Caches responses by `(domain, context_hash, prompt)` and enforces configurable daily call caps so routine snapshot exports never trigger redundant API calls.
 
 ---
 
@@ -128,13 +128,19 @@ Structured via reusable design tokens and CSS variables in [`app_core/theme.py`]
 ## Project Structure
 
 ```text
-├── app.py                                 # Single-page Streamlit entrypoint (10 horizontal tabs + global filters)
+├── index.html                             # Static web dashboard entrypoint (GitHub Pages & Vercel ready)
+├── styles.css                             # Light Institutional & Premium Dark Terminal CSS (`color-scheme`, `light-dark()`)
+├── app.js                                 # 10-workspace UI, Plotly.js charts, Workflows A–F tabs, search/pagination
+├── vercel.json                            # Vercel static routing & JSON cache headers
+├── .nojekyll                              # Disables Jekyll processing on GitHub Pages
+├── data/                                  # Pre-exported Stage-A JSON snapshots (`meta.json`, `snapshot_*.json`)
+├── scripts/
+│   └── export_dashboard_data.py           # Exports PostgreSQL Stage-A analytics & 8-part AI briefs to `data/`
 ├── app_core/
 │   ├── config.py                          # .env loader, DB & OpenAI config, Windows CEXT safety flag
 │   ├── db.py                              # Pooled SQLAlchemy engine + psycopg2 ThreadedConnectionPool fallback
 │   ├── filters.py                         # Shared GlobalFilters & parameterized SQL WHERE builders
-│   ├── theme.py                           # Light Institutional & Premium Dark Terminal CSS/Plotly tokens
-│   └── components.py                      # KPI cards, alternating financial tables, pagination, AI panel UI
+│   └── theme.py                           # Light Institutional & Premium Dark Terminal CSS/Plotly tokens
 ├── analytics/
 │   ├── filter_options.py                  # Master entity/plant/category filter metadata & MV WHERE builders
 │   ├── kpi_utils.py                       # Safe division, deltas, formatting, Z-score/IQR anomaly detection
@@ -151,7 +157,6 @@ Structured via reusable design tokens and CSS variables in [`app_core/theme.py`]
 │   ├── ai_insights_generator.py           # LLM + deterministic offline 8-part insight synthesis
 │   ├── ai_chat_assistant.py               # Domain-aware natural-language Q&A assistant
 │   └── ai_response_validator.py           # Post-generation validator & JSONL audit logger
-├── views/                                 # 10 workspace UI modules (executive..cross_functional)
 ├── sql/
 │   └── 04_analytics_indexes_and_views.sql # 34 B-tree indexes & 8 monthly materialized views (`analytics.mv_*`)
 ├── docs/
@@ -192,15 +197,22 @@ Copy-Item .env.example .env
 # Edit .env with your PostgreSQL credentials and optional OPENAI_API_KEY
 ```
 
-### 3. Run Verification Tests & Launch Dashboard
+### 3. Run Verification Tests, Refresh Snapshots & Preview Locally
 ```powershell
 # Run automated reconciliation, cross-functional, theme, and AI governance tests
 python -m pytest -v
 
-# Launch the Streamlit enterprise terminal
-python -m streamlit run app.py
+# Re-export Stage-A JSON snapshots from PostgreSQL into data/
+python scripts/export_dashboard_data.py
+
+# Serve the static GitHub Pages / Vercel dashboard locally
+python -m http.server 8501
 ```
 Open **http://localhost:8501** in your browser.
+
+### 4. Deploy to GitHub Pages or Vercel
+- **GitHub Pages:** In repository **Settings → Pages**, choose **Deploy from a branch** (`main` / `(root)`). `.nojekyll` and `index.html` at the repository root serve the dashboard directly.
+- **Vercel:** Import the repository in Vercel with **Framework Preset: Other** (no build command needed; root directory `.`). `vercel.json` is pre-configured.
 
 ---
 

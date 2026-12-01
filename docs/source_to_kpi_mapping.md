@@ -1,5 +1,5 @@
 # Source-to-KPI Mapping Document
-**Platform:** Apex Mobility & Engineering Ltd. — Cross-Functional Enterprise Intelligence Platform  
+**Platform:** Novatech Global Industries — Cross-Functional Enterprise Intelligence Platform  
 **Source Database:** PostgreSQL `novatech` (10 Schemas, 112 Tables, 12,601,444 Records, Window: 2022-01-01 to 2026-12-31)  
 **Functional Currency:** USD (`currency_id = 15`, `exchange_rate = 1.0`)
 

@@ -20,7 +20,7 @@ load_dotenv(BASE_DIR / ".env", override=False)
 class AppConfig:
     """Immutable application configuration."""
 
-    app_title: str = "Apex Mobility & Engineering Ltd."
+    app_title: str = "Novatech Global Industries"
     app_subtitle: str = "Cross-Functional Enterprise Intelligence & Decision Support Platform"
     pg_host: str = os.getenv("PG_HOST", "localhost")
     pg_port: int = int(os.getenv("PG_PORT", "5432"))

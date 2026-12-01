@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
+    } catch {}
+  </script>
+  <title>NOVATECH 360 | Novatech Global Industries</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Global Enterprise Filters and Controls">
+      <div class="sidebar-brand">
+        <h1>NOVATECH 360</h1>
+        <p>Novatech Global Industries &bull; Institutional Decision Support</p>
+      </div>
+
+      <div class="sidebar-group">
+        <span class="sidebar-label">Display Theme</span>
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle color theme">
+          <span>
+            <span class="theme-label-light">Switch to Dark Terminal</span>
+            <span class="theme-label-dark">Switch to Light Institutional</span>
+          </span>
+          <span aria-hidden="true">&#9680;</span>
+        </button>
+      </div>
+
+      <div class="sidebar-group">
+        <label for="preset-select">Reporting Window</label>
+        <select id="preset-select"></select>
+      </div>
+
+      <div class="sidebar-group">
+        <label for="entity-select">Legal Entity Filter (Scoped Views)</label>
+        <select id="entity-select">
+          <option value="">All Entities (12)</option>
+        </select>
+      </div>
+
+      <div class="sidebar-group">
+        <label for="plant-select">Plant Filter (Scoped Views)</label>
+        <select id="plant-select">
+          <option value="">All Plants (40)</option>
+        </select>
+      </div>
+
+      <div class="sidebar-group">
+        <label for="category-select">Product Category Filter</label>
+        <select id="category-select">
+          <option value="">All Categories (80)</option>
+        </select>
+      </div>
+
+      <div class="sidebar-group">
+        <button type="button" id="reset-filters-btn">Reset All Filters</button>
+      </div>
+
+      <div class="sidebar-status" id="sidebar-status">
+        <div>Dataset: <strong>novatech</strong> (112 Tables &bull; 12.6M Rows)</div>
+        <div>Mode: Static Stage-A Snapshot + Offline/Rule Synthesis</div>
+        <div id="export-timestamp">Loading metadata...</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="header-banner">
+        <div>
+          <div class="header-brand">NOVATECH 360 &mdash; Novatech Global Industries</div>
+          <div class="header-sub">Connecting Business Functions. Uncovering Insights. Enabling Smarter Decisions. &bull; Currency: USD</div>
+        </div>
+        <div>
+          <span class="scope-badge" id="scope-badge">Loading...</span>
+        </div>
+      </header>
+
+      <nav class="workspace-nav" id="workspace-nav" aria-label="Enterprise Workspaces"></nav>
+
+      <section id="workspace-root" aria-live="polite">
+        <div class="panel-card">Loading NOVATECH 360 analytical snapshot...</div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

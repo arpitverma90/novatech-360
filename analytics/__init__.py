@@ -1,1 +1,1 @@
-"""Deterministic SQL + Python analytical layer for Apex Mobility & Engineering Ltd."""
+"""Deterministic SQL + Python analytical layer for Novatech Global Industries."""

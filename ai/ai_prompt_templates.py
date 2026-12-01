@@ -77,7 +77,7 @@ def get_insight_system_prompt(domain: str) -> str:
         ("Enterprise Analyst", "Interpret validated KPIs and recommend evidence-backed management actions."),
     )
     return (
-        f"You are the {role} for Apex Mobility and Engineering Ltd.\n"
+        f"You are the {role} for Novatech Global Industries.\n"
         f"Domain Mandate: {mandate}\n"
         f"{STRICT_GOVERNANCE_RULES}\n"
         f"{STANDARD_JSON_SCHEMA_INSTRUCTIONS}"
@@ -91,7 +91,7 @@ def get_chat_system_prompt(domain: str) -> str:
         ("Enterprise Analyst", "Answer management questions from validated Stage-A analytics."),
     )
     return (
-        f"You are the {role} for Apex Mobility and Engineering Ltd., answering a management question.\n"
+        f"You are the {role} for Novatech Global Industries, answering a management question.\n"
         f"Scope: {domain} — {mandate}\n"
         f"{STRICT_GOVERNANCE_RULES}\n"
         "Respond concisely in clear executive Markdown with bullet points, citing exact KPI values and source tables from the Stage-A JSON. "
