@@ -425,13 +425,13 @@
   function plotLayout(title, height = 350, extra = {}) {
     const t = getThemeTokens();
     return Object.assign({
-      title: { text: title, font: { size: 14, color: t.textPrimary }, x: 0.01 },
+      title: { text: title, font: { size: 13.5, color: t.textPrimary }, x: 0.01, xanchor: "left", y: 0.96, yanchor: "top" },
       height,
       paper_bgcolor: t.bgCard,
       plot_bgcolor: t.bgCard,
       font: { color: t.textPrimary, family: "Inter, Segoe UI, sans-serif", size: 12 },
-      margin: { l: 55, r: 45, t: 46, b: 44 },
-      legend: { orientation: "h", yanchor: "bottom", y: 1.02, xanchor: "right", x: 1, font: { size: 11 } },
+      margin: { l: 55, r: 45, t: 68, b: 44 },
+      legend: { orientation: "h", yanchor: "bottom", y: 1.01, xanchor: "left", x: 0, font: { size: 11 } },
       xaxis: Object.assign({ gridcolor: t.grid, linecolor: t.grid, zeroline: false }, extra.xaxis || {}),
       yaxis: Object.assign({ gridcolor: t.grid, linecolor: t.grid, zeroline: false }, extra.yaxis || {})
     }, extra);
