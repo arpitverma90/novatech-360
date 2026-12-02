@@ -158,9 +158,11 @@ Structured via reusable design tokens and CSS variables in [`app_core/theme.py`]
 │   ├── ai_chat_assistant.py               # Domain-aware natural-language Q&A assistant
 │   └── ai_response_validator.py           # Post-generation validator & JSONL audit logger
 ├── sql/
-│   └── 04_analytics_indexes_and_views.sql # 34 B-tree indexes & 8 monthly materialized views (`analytics.mv_*`)
+│   ├── 04_analytics_indexes_and_views.sql # 34 B-tree indexes & 8 monthly materialized views (`analytics.mv_*`)
+│   └── verify_dashboard_kpis.sql          # Standalone SQL audit script for all 10 dashboard sections
 ├── docs/
 │   ├── DEPLOYMENT_AND_ARCHITECTURE.md     # Technical architecture, MV refresh, and deployment guide
+│   ├── KPI_SQL_VERIFICATION.md            # Section-by-section KPI SQL queries & verified PostgreSQL values
 │   ├── source_to_kpi_mapping.md           # Authoritative table/column/formula Source-to-KPI mapping
 │   └── images/                            # Live dashboard snapshots
 ├── tests/
@@ -225,4 +227,4 @@ Open **http://localhost:8501** in your browser.
   - **Run-Time & BOM Variances:** Operation run times average `+33.82%` above routing standards, and material consumption runs `+5.71%` above mandatory BOM positions due to optional BOM components.
   - **Financial Integrity:** All 30 cross-functional reconciliation rules in [`validate.sql`](validate.sql) pass with zero violations (`$1.26B` GL revenue balanced against double-entry vouchers, AR/AP subledgers reconciled to allocations and open balances).
 
-For complete formula definitions and operational details, see [`docs/source_to_kpi_mapping.md`](docs/source_to_kpi_mapping.md) and [`docs/DEPLOYMENT_AND_ARCHITECTURE.md`](docs/DEPLOYMENT_AND_ARCHITECTURE.md).
+For complete formula definitions, KPI verification SQL queries, and operational details, see [`docs/KPI_SQL_VERIFICATION.md`](docs/KPI_SQL_VERIFICATION.md), [`docs/source_to_kpi_mapping.md`](docs/source_to_kpi_mapping.md), and [`docs/DEPLOYMENT_AND_ARCHITECTURE.md`](docs/DEPLOYMENT_AND_ARCHITECTURE.md).
